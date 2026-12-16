@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.130",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "cit:torch_8",
@@ -29,10 +29,9 @@
           "inventory": "q.block_state('minecraft:block_face') != 'up' && q.block_state('minecraft:block_face') != 'east' && q.block_state('minecraft:block_face') != 'south' && q.block_state('minecraft:block_face') != 'west' && q.block_state('minecraft:block_face') != 'north'"
         }
       },
-      "minecraft:collision_box": {
-        "origin": [-4.5, 0, -4.5],
-        "size": [9, 9, 9]
-      },
+      "minecraft:collision_box": [
+        { "min": [3.5, 0, 3.5], "max": [12.5, 9, 12.5] }
+      ],
       "minecraft:selection_box": {
         "origin": [-4.5, 0, -4.5],
         "size": [9, 11, 9]
@@ -41,25 +40,25 @@
         "*": {
           "texture": "torch_wall_8",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         },
         "torch_8": {
           "texture": "torch_8_e",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         },
         "torch_on": {
           "texture": "torch_on",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         },
         "torch_holder": {
           "texture": "torch_holder",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         }
       },
@@ -100,32 +99,31 @@
             "*": {
               "texture": "torch_wall_8",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "torch_8": {
               "texture": "torch_8_e",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "torch_on": {
               "texture": "torch_on_e",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "torch_holder": {
               "texture": "torch_holder",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             }
           },
-          "minecraft:collision_box": {
-            "origin": [-1.5, 1.5, 2.5],
-            "size": [3, 12, 3]
-          },
+          "minecraft:collision_box": [
+            { "min": [6.5, 1.5, 10.5], "max": [9.5, 13.5, 13.5] }
+          ],
           "minecraft:selection_box": {
             "origin": [-1.5, 1.5, 2.5],
             "size": [3, 12, 3]

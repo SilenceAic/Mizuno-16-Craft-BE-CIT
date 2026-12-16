@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.130",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "cit:grass_0",
@@ -42,18 +42,9 @@
           "inventory": false
         }
       },
-      "minecraft:collision_box": {
-        "origin": [
-          -3,
-          0,
-          -3
-        ],
-        "size": [
-          6,
-          6,
-          6
-        ]
-      },
+      "minecraft:collision_box": [
+        { "min": [5, 0, 5], "max": [11, 6, 11] }
+      ],
       "minecraft:selection_box": {
         "origin": [
           -3,
@@ -70,31 +61,31 @@
         "*": {
           "texture": "flower_pot_2c",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         },
         "flower_pot_": {
           "texture": "flower_pot_2c",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         },
         "plant": {
           "texture": "grass_0",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         },
         "plant_01": {
           "texture": "grass_0_01",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         },
         "hanging_basket": {
           "texture": "hanging_basket",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         }
       },
@@ -106,31 +97,31 @@
           "*": {
             "texture": "flower_pot_2c",
             "render_method": "alpha_test",
-            "ambient_occlusion": true,
+            "ambient_occlusion": 1.0,
             "face_dimming": true
           },
           "flower_pot_": {
             "texture": "flower_pot_2c",
             "render_method": "alpha_test",
-            "ambient_occlusion": true,
+            "ambient_occlusion": 1.0,
             "face_dimming": true
           },
           "plant": {
             "texture": "grass_0",
             "render_method": "alpha_test",
-            "ambient_occlusion": true,
+            "ambient_occlusion": 1.0,
             "face_dimming": true
           },
           "plant_01": {
             "texture": "grass_0_01",
             "render_method": "alpha_test",
-            "ambient_occlusion": true,
+            "ambient_occlusion": 1.0,
             "face_dimming": true
           },
           "hanging_basket": {
             "texture": "hanging_basket",
             "render_method": "alpha_test",
-            "ambient_occlusion": true,
+            "ambient_occlusion": 1.0,
             "face_dimming": true
           }
         }
@@ -144,29 +135,12 @@
           "minecraft:geometry": {
             "identifier": "geometry.cit.template_flower_0_wall"
           },
-          "minecraft:collision_box": {
-            "origin": [
-              -1.5,
-              13,
-              -4
-            ],
-            "size": [
-              3,
-              4,
-              12
-            ]
-          },
+          "minecraft:collision_box": [
+            { "min": [6.5, 13, 4], "max": [9.5, 17, 16] }
+          ],
           "minecraft:selection_box": {
-            "origin": [
-              -1.5,
-              13,
-              -4
-            ],
-            "size": [
-              3,
-              4,
-              12
-            ]
+            "origin": [-1.5, 13, -4],
+            "size": [3.0, 3, 12]
           },
           "minecraft:transformation": {
             "translation": [
@@ -203,46 +177,37 @@
             "*": {
               "texture": "hanging_basket",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "flower_pot_": {
               "texture": "flower_pot_2c",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "plant": {
               "texture": "grass_0",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "plant_01": {
               "texture": "grass_0_01",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "hanging_basket": {
               "texture": "hanging_basket",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             }
           },
-          "minecraft:collision_box": {
-            "origin": [
-              -1.5,
-              15,
-              -1.5
-            ],
-            "size": [
-              3,
-              1,
-              3
-            ]
-          },
+          "minecraft:collision_box": [
+            { "min": [6.5, 15, 6.5], "max": [9.5, 16, 9.5] }
+          ],
           "minecraft:selection_box": {
             "origin": [
               -1.5,
@@ -273,31 +238,31 @@
             "*": {
               "texture": "hanging_basket",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "flower_pot_": {
               "texture": "flower_pot_2c",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "plant": {
               "texture": "grass_0",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "plant_01": {
               "texture": "grass_0_01",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "hanging_basket": {
               "texture": "hanging_basket",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             }
           },

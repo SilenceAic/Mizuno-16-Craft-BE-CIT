@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.110",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "cit:lily_of_the_valley_0",
@@ -39,19 +39,19 @@
         "*": {
           "texture": "lily_of_the_valley_0",
           "render_method": "alpha_test",
-          "ambient_occlusion": false,
+          "ambient_occlusion": 0.0,
           "face_dimming": false
         },
         "lily_of_the_valley_0": {
           "texture": "lily_of_the_valley_0",
           "render_method": "alpha_test",
-          "ambient_occlusion": false,
+          "ambient_occlusion": 0.0,
           "face_dimming": false
         },
         "lily_of_the_valley_0_01": {
           "texture": "lily_of_the_valley_0_01",
           "render_method": "alpha_test",
-          "ambient_occlusion": false,
+          "ambient_occlusion": 0.0,
           "face_dimming": false
         }
       },

@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.130",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "cit:crafting_table_2",
@@ -32,18 +32,9 @@
       "minecraft:geometry": {
         "identifier": "geometry.cit.crafting_table_2"
       },
-      "minecraft:collision_box": {
-        "origin": [
-          -8,
-          0,
-          7
-        ],
-        "size": [
-          16,
-          16,
-          1
-        ]
-      },
+      "minecraft:collision_box": [
+        { "min": [0, 0, 15], "max": [16, 16, 16] }
+      ],
       "minecraft:selection_box": {
         "origin": [
           -8,
@@ -60,22 +51,20 @@
         "*": {
           "texture": "crafting_table_2",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         },
         "tool": {
           "texture": "crafting_table_tool",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         }
       },
       "minecraft:placement_filter": {
         "conditions": [
           {
-            "allowed_faces": [
-              "side"
-            ]
+            "allowed_faces": ["north", "south", "west", "east"]
           }
         ]
       },
@@ -89,18 +78,9 @@
           "minecraft:geometry": {
             "identifier": "geometry.cit.crafting_table_2a"
           },
-          "minecraft:collision_box": {
-            "origin": [
-              -8,
-              0,
-              7
-            ],
-            "size": [
-              16,
-              16,
-              1
-            ]
-          },
+          "minecraft:collision_box": [
+            { "min": [0, 0, 15], "max": [16, 16, 16] }
+          ],
           "minecraft:selection_box": {
             "origin": [
               -8,
@@ -117,13 +97,13 @@
             "*": {
               "texture": "oak_planks",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "tool": {
               "texture": "crafting_table_toola",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             }
           }

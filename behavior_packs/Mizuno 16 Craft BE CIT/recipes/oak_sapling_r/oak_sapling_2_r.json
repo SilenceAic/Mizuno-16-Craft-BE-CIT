@@ -8,8 +8,7 @@
 			"crafting_table"
 		],
 		"pattern": [
-			"A",
-			"B"
+			"AB"
 		],
 		"key": {
 			"A": {

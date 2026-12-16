@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.110",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "cit:red_tulip_0",
@@ -32,10 +32,9 @@
           "inventory": "q.block_state('minecraft:block_face') != 'up' && q.block_state('minecraft:block_face') != 'east' && q.block_state('minecraft:block_face') != 'south' && q.block_state('minecraft:block_face') != 'west' && q.block_state('minecraft:block_face') != 'north'"
         }
       },
-      "minecraft:collision_box": {
-        "origin": [-8, 0, -6],
-        "size": [16, 6, 12]
-      },
+      "minecraft:collision_box": [
+        { "min": [0, 0, 2], "max": [16, 6, 14] }
+      ],
       "minecraft:selection_box": {
         "origin": [-8, 0, -6],
         "size": [16, 6, 12]
@@ -44,38 +43,38 @@
         "*": {
           "texture": "tulip_planter_01",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         },
         "tulip_planter": {
           "texture": "tulip_planter",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         },
         "tulip_planter_01": {
           "texture": "tulip_planter_01",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         },
         "plant_0": {
           "texture": "cit:red_tulip",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         },
         "plant_1": {
           "texture": "cit:red_tulip",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         }
       },
       "minecraft:placement_filter": {
         "conditions": [
           {
-            "allowed_faces": ["up", "side"]
+            "allowed_faces": ["up", "north", "south", "west", "east"]
           }
         ]
       },
@@ -104,10 +103,9 @@
       {
         "condition": "q.block_state('minecraft:block_face') == 'east' || q.block_state('minecraft:block_face') == 'south' || q.block_state('minecraft:block_face') == 'west' || q.block_state('minecraft:block_face') == 'north'",
         "components": {
-          "minecraft:collision_box": {
-            "origin": [-8, 0, -4],
-            "size": [16, 6, 12]
-          },
+          "minecraft:collision_box": [
+            { "min": [0, 0, 4], "max": [16, 6, 16] }
+          ],
           "minecraft:selection_box": {
             "origin": [-8, 0, -4],
             "size": [16, 6, 12]
@@ -121,31 +119,31 @@
             "*": {
               "texture": "tulip_planter_01",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "tulip_planter": {
               "texture": "tulip_planter",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "tulip_planter_01": {
               "texture": "tulip_planter_01",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "plant_0": {
               "texture": "cit:red_tulip",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "plant_1": {
               "texture": "cit:red_tulip",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             }
           }
@@ -158,31 +156,31 @@
             "*": {
               "texture": "tulip_planter_01",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "tulip_planter": {
               "texture": "tulip_planter",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "tulip_planter_01": {
               "texture": "tulip_planter_01",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "plant_0": {
               "texture": "cit:red_tulip",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "plant_1": {
               "texture": "cit:orange_tulip",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             }
           }

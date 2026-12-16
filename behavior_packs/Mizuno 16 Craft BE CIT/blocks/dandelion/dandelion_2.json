@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.110",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "cit:dandelion_2",
@@ -38,7 +38,7 @@
         "*": {
           "texture": "dandelion_2",
           "render_method": "alpha_test",
-          "ambient_occlusion": false,
+          "ambient_occlusion": 0.0,
           "face_dimming": false
         }
       },

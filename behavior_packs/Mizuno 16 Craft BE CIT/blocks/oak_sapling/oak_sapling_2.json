@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.130",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "cit:oak_sapling_2",
@@ -39,18 +39,9 @@
           "inventory": "q.block_state('minecraft:block_face') != 'up'"
         }
       },
-      "minecraft:collision_box": {
-        "origin": [
-          -3,
-          0,
-          -3
-        ],
-        "size": [
-          6,
-          6,
-          6
-        ]
-      },
+      "minecraft:collision_box": [
+        { "min": [5, 0, 5], "max": [11, 6, 11] }
+      ],
       "minecraft:selection_box": {
         "origin": [
           -3,
@@ -67,17 +58,17 @@
         "*": {
           "texture": "oak_sapling_2",
           "render_method": "alpha_test_single_sided",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         },
         "flower_pot": {
           "texture": "flower_pot_2a",
           "render_method": "alpha_test_single_sided",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         }
       },
-      "tag:cit:two_height": {},
+      "minecraft:tags": ["cit:two_height"],
       "cit:rotation": {}
     },
     "permutations": [
@@ -98,7 +89,7 @@
             "*": {
               "texture": "oak_sapling_2_wall",
               "render_method": "alpha_test_single_sided",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             }
           },
@@ -123,13 +114,13 @@
             "*": {
               "texture": "oak_sapling_2_wall",
               "render_method": "alpha_test_single_sided",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "flower_pot_4": {
               "texture": "flower_pot_4",
               "render_method": "alpha_test_single_sided",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             }
           },
@@ -158,34 +149,25 @@
             "*": {
               "texture": "oak_sapling_2",
               "render_method": "alpha_test_single_sided",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "flower_pot": {
               "texture": "flower_pot_2a",
               "render_method": "alpha_test_single_sided",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "oak_sapling_2": {
               "texture": "oak_sapling_2",
               "render_method": "alpha_test_single_sided",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             }
           },
-          "minecraft:collision_box": {
-            "origin": [
-              -3,
-              3,
-              1
-            ],
-            "size": [
-              6,
-              6,
-              6
-            ]
-          },
+          "minecraft:collision_box": [
+            { "min": [5, 3, 9], "max": [11, 9, 15] }
+          ],
           "minecraft:selection_box": {
             "origin": [
               -3,
@@ -217,25 +199,25 @@
             "*": {
               "texture": "oak_sapling_2",
               "render_method": "alpha_test_single_sided",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "flower_pot_2a": {
               "texture": "flower_pot_2a",
               "render_method": "alpha_test_single_sided",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "flower_pot_4": {
               "texture": "flower_pot_4",
               "render_method": "alpha_test_single_sided",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "oak_sapling_2_wall": {
               "texture": "oak_sapling_2_wall",
               "render_method": "alpha_test_single_sided",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             }
           },

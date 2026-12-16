@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.130",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "cit:birch_leaves_1",
@@ -39,18 +39,9 @@
           "inventory": "q.block_state('minecraft:block_face') != 'down'"
         }
       },
-      "minecraft:collision_box": {
-        "origin": [
-          -3,
-          0,
-          -3
-        ],
-        "size": [
-          6,
-          16,
-          6
-        ]
-      },
+      "minecraft:collision_box": [
+        { "min": [5, 0, 5], "max": [11, 16, 11] }
+      ],
       "minecraft:selection_box": {
         "origin": [
           -3,
@@ -67,19 +58,19 @@
         "*": {
           "texture": "birch_leaves_0",
           "render_method": "alpha_test_single_sided",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         },
         "birch_leaves_0": {
           "texture": "birch_leaves_0",
           "render_method": "alpha_test_single_sided",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         },
         "birch_leaves_1": {
           "texture": "birch_leaves_1",
           "render_method": "alpha_test_single_sided",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         }
       },
@@ -92,7 +83,7 @@
           }
         ]
       },
-      "tag:cit:two_height": {},
+      "minecraft:tags": ["cit:two_height"],
       "cit:rotation": {},
       "cit:multiblock": {},
       "cit:multidestory": {}

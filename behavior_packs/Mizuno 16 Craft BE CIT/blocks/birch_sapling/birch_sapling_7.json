@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.130",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "cit:birch_sapling_7",
@@ -39,41 +39,24 @@
           "inventory": "q.block_state('minecraft:block_face') != 'up'"
         }
       },
-      "minecraft:collision_box": {
-        "origin": [
-          -3,
-          0,
-          -3
-        ],
-        "size": [
-          6,
-          25.5,
-          6
-        ]
-      },
+      "minecraft:collision_box": [
+        { "min": [5, 0, 5], "max": [11, 24, 11] }
+      ],
       "minecraft:selection_box": {
-        "origin": [
-          -3,
-          0,
-          -3
-        ],
-        "size": [
-          6,
-          25.5,
-          6
-        ]
+        "origin": [-3, 0, -3],
+        "size": [6, 16, 6]
       },
       "minecraft:material_instances": {
         "*": {
           "texture": "birch_sapling_7",
           "render_method": "alpha_test_single_sided",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         },
         "flower_pot": {
           "texture": "flower_pot_l_0f",
           "render_method": "alpha_test_single_sided",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         }
       },
@@ -86,7 +69,7 @@
           }
         ]
       },
-      "tag:cit:two_height": {},
+      "minecraft:tags": ["cit:two_height"],
       "cit:rotation": {},
       "cit:multiblock": {},
       "cit:multidestory": {}
@@ -108,28 +91,19 @@
             "*": {
               "texture": "birch_sapling_7",
               "render_method": "alpha_test_single_sided",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "flower_pot": {
               "texture": "flower_pot_l_0f",
               "render_method": "alpha_test_single_sided",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             }
           },
-          "minecraft:collision_box": {
-            "origin": [
-              -4,
-              0,
-              -4
-            ],
-            "size": [
-              8,
-              7,
-              8
-            ]
-          },
+          "minecraft:collision_box": [
+            { "min": [4, 0, 4], "max": [12, 7, 12] }
+          ],
           "minecraft:selection_box": {
             "origin": [
               -4,
@@ -160,7 +134,7 @@
             "*": {
               "texture": "birch_sapling_7",
               "render_method": "alpha_test_single_sided",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             }
           },

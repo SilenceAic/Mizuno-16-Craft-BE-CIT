@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.130",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "cit:birch_leaves_2",
@@ -39,18 +39,9 @@
           "inventory": "q.block_state('minecraft:block_face') != 'up'"
         }
       },
-      "minecraft:collision_box": {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ]
-      },
+      "minecraft:collision_box": [
+        { "min": [0, 0, 0], "max": [16, 16, 16] }
+      ],
       "minecraft:selection_box": {
         "origin": [
           -8,
@@ -67,26 +58,26 @@
         "*": {
           "texture": "cit:birch_leaves",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true,
           "tint_method": "birch_foliage"
         },
         "plant": {
           "texture": "birch_leaves_2",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         },
         "plant_01": {
           "texture": "birch_leaves_2_01",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         },
         "plant_02": {
           "texture": "birch_leaves_2_02",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         }
       },
@@ -101,25 +92,25 @@
             "*": {
               "texture": "birch_leaves_carried",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "plant": {
               "texture": "birch_leaves_2a",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "plant_01": {
               "texture": "birch_leaves_2a_01",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "plant_02": {
               "texture": "birch_leaves_2a_02",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             }
           }

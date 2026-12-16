@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.80",
+  "format_version": "1.26.70",
   "minecraft:entity": {
     "description": {
       "identifier": "cit:raw_cod_1",
@@ -111,10 +111,7 @@
         "value": 1.0
       },
       "minecraft:persistent": {},
-      "minecraft:pushable": {
-        "is_pushable": false,
-        "is_pushable_by_piston": true
-      },
+      "minecraft:pushable_by_block": {},
       "minecraft:conditional_bandwidth_optimization": {},
       "minecraft:is_stackable": {},
       "minecraft:push_through": {

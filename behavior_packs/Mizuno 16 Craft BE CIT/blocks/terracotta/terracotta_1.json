@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.130",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "cit:terracotta_1",
@@ -43,138 +43,17 @@
         }
       },
       "minecraft:collision_box": [
-        {
-          "origin": [
-            -3.5,
-            0,
-            -3.5
-          ],
-          "size": [
-            7,
-            2,
-            7
-          ]
-        },
-        {
-          "origin": [
-            -4.5,
-            2,
-            -4.5
-          ],
-          "size": [
-            9,
-            8,
-            9
-          ]
-        },
-        {
-          "origin": [
-            -2.5,
-            10,
-            -2.5
-          ],
-          "size": [
-            5,
-            4,
-            5
-          ]
-        },
-        {
-          "origin": [
-            -1.5,
-            14,
-            -3.5
-          ],
-          "size": [
-            3,
-            2,
-            2
-          ]
-        },
-        {
-          "origin": [
-            -1.5,
-            14,
-            1.5
-          ],
-          "size": [
-            3,
-            2,
-            2
-          ]
-        },
-        {
-          "origin": [
-            -3.5,
-            14,
-            -3.5
-          ],
-          "size": [
-            2,
-            2,
-            7
-          ]
-        },
-        {
-          "origin": [
-            1.5,
-            14,
-            -3.5
-          ],
-          "size": [
-            2,
-            2,
-            7
-          ]
-        },
-        {
-          "origin": [
-            -5.5,
-            5,
-            -0.5
-          ],
-          "size": [
-            11,
-            1,
-            1
-          ]
-        },
-        {
-          "origin": [
-            -5.5,
-            8,
-            -0.5
-          ],
-          "size": [
-            11,
-            1,
-            1
-          ]
-        },
-        {
-          "origin": [
-            -7.5,
-            5,
-            -0.5
-          ],
-          "size": [
-            2,
-            4,
-            1
-          ]
-        },
-        {
-          "origin": [
-            5.5,
-            5,
-            -0.5
-          ],
-          "size": [
-            2,
-            4,
-            1
-          ]
-        }
+        { "min": [4.5, 0, 4.5], "max": [11.5, 2, 11.5] },
+        { "min": [3.5, 2, 3.5], "max": [12.5, 10, 12.5] },
+        { "min": [5.5, 10, 5.5], "max": [10.5, 14, 10.5] },
+        { "min": [6.5, 14, 4.5], "max": [9.5, 16, 6.5] },
+        { "min": [6.5, 14, 9.5], "max": [9.5, 16, 11.5] },
+        { "min": [9.5, 14, 4.5], "max": [11.5, 16, 11.5] },
+        { "min": [4.5, 14, 4.5], "max": [6.5, 16, 11.5] },
+        { "min": [2.5, 5, 7.5], "max": [13.5, 6, 8.5] },
+        { "min": [2.5, 8, 7.5], "max": [13.5, 9, 8.5] },
+        { "min": [13.5, 5, 7.5], "max": [15.5, 9, 8.5] },
+        { "min": [0.5, 5, 7.5], "max": [2.5, 9, 8.5] }
       ],
       "minecraft:selection_box": {
         "origin": [
@@ -192,7 +71,7 @@
         "*": {
           "texture": "terracotta_1",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         }
       },
@@ -250,7 +129,7 @@
             "*": {
               "texture": "terracotta_1a",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             }
           }

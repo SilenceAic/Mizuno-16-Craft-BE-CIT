@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.130",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "cit:torch_7",
@@ -32,10 +32,7 @@
           "inventory": "q.block_state('minecraft:block_face') != 'up' && q.block_state('minecraft:block_face') != 'east' && q.block_state('minecraft:block_face') != 'south' && q.block_state('minecraft:block_face') != 'west' && q.block_state('minecraft:block_face') != 'north'"
         }
       },
-      "minecraft:collision_box": {
-        "origin": [0, 0, 0],
-        "size": [0, 0, 0]
-      },
+      "minecraft:collision_box": false,
       "minecraft:selection_box": {
         "origin": [-4.5, 0, -4.5],
         "size": [9, 15, 9]
@@ -44,13 +41,13 @@
         "*": {
           "texture": "torch_7",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         },
         "torch_holder": {
           "texture": "torch_holder",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         }
       },
@@ -86,13 +83,12 @@
       {
         "condition": "q.block_state('minecraft:block_face') == 'east' || q.block_state('minecraft:block_face') == 'south' || q.block_state('minecraft:block_face') == 'west' || q.block_state('minecraft:block_face') == 'north'",
         "components": {
-          "minecraft:collision_box": {
-            "origin": [-4.5, 3.5, 1],
-            "size": [9, 14, 6]
-          },
+          "minecraft:collision_box": [
+            { "min": [3.5, 3.5, 9], "max": [12.5, 17.5, 15] }
+          ],
           "minecraft:selection_box": {
             "origin": [-4.5, 3.5, 1],
-            "size": [9, 14, 6]
+            "size": [9.0, 12.5, 6]
           }
         }
       },
@@ -104,13 +100,13 @@
             "*": {
               "texture": "torch_7_e",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "torch_holder": {
               "texture": "torch_holder",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             }
           }

@@ -1,9 +1,5 @@
 import { Direction, system } from "@minecraft/server";
 
-console.warn("=================================");
-console.warn("[Multiblock] Module loaded - VERSION 2.0.0-DEBUG");
-console.warn("=================================");
-
 const REPLACEABLE_BLOCKS = [
   "minecraft:air",
   "minecraft:water",
@@ -25,10 +21,8 @@ export class MultiblockComponent {
     const { block, permutationToPlace, dimension, player } = event;
     const params = componentData?.params || componentData || {};
 
-    console.warn(`[Multiblock] 开始处理 ${permutationToPlace.type.id}`);
-
     if (!this.validateParams(params)) {
-      console.warn(`[Multiblock] 参数验证失败`);
+      console.warn(`[Multiblock] ${permutationToPlace.type.id} 参数验证失败`);
       return;
     }
 
@@ -36,40 +30,25 @@ export class MultiblockComponent {
     const states = permutationToPlace.getAllStates();
     let direction = this.toDirection(states["minecraft:cardinal_direction"]);
 
-    console.warn(
-      `[Multiblock] size: ${size}, blockFace: ${states["minecraft:block_face"]}, direction: ${direction}, downward: ${downward}`
-    );
-
     // 处理down面放置的情况
     const blockFace = states["minecraft:block_face"];
     if (!direction && rotate) {
       if (blockFace === "down") {
         // down面放置时使用默认方向（North）
         direction = Direction.North;
-        console.warn(`[Multiblock] down面放置，使用North方向`);
       } else {
         // 其他面没有方向信息时返回
-        console.warn(`[Multiblock] 非down面且无方向信息，退出`);
+        console.warn(`[Multiblock] ${permutationToPlace.type.id} 缺少放置方向`);
         return;
       }
     }
 
     const placementBlocks = this.getPlacementBlocks(dimension, block.location, size, direction, downward);
-    console.warn(`[Multiblock] Found ${placementBlocks.length} placement blocks`);
 
     if (!this.isPlaceable(placementBlocks)) {
-      console.warn(`[Multiblock] 无法放置，原因：`);
-      for (let i = 0; i < placementBlocks.length; i++) {
-        const block = placementBlocks[i];
-        if (block && !REPLACEABLE_BLOCKS.includes(block.typeId)) {
-          console.warn(`[Multiblock] 位置${i}: ${block.typeId} 不可替换`);
-        }
-      }
       event.cancel = true;
       return;
     }
-
-    console.warn(`[Multiblock] 方块可以放置，开始生成`);
 
     event.cancel = true;
 
@@ -117,7 +96,6 @@ export class MultiblockComponent {
             } else {
               container.setItem(player.selectedSlotIndex);
             }
-            console.warn(`[Multiblock] 已消耗物品，剩余数量: ${item.amount > 1 ? item.amount - 1 : 0}`);
           }
         } catch (e) {
           console.error(`[Multiblock] 减少物品失败:`, e);

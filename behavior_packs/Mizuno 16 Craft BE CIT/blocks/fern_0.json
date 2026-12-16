@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.110",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "cit:fern_0",
@@ -31,10 +31,9 @@
           "inventory": "q.block_state('minecraft:block_face') != 'up' && q.block_state('minecraft:block_face') != 'east' && q.block_state('minecraft:block_face') != 'south' && q.block_state('minecraft:block_face') != 'west' && q.block_state('minecraft:block_face') != 'north'"
         }
       },
-      "minecraft:collision_box": {
-        "origin": [-4, 0, -4],
-        "size": [8, 7, 8]
-      },
+      "minecraft:collision_box": [
+        { "min": [4, 0, 4], "max": [12, 7, 12] }
+      ],
       "minecraft:selection_box": {
         "origin": [-4, 0, -4],
         "size": [8, 7, 8]
@@ -43,35 +42,35 @@
         "*": {
           "texture": "fern_0_01",
           "render_method": "alpha_test",
-          "ambient_occlusion": false,
+          "ambient_occlusion": 0.0,
           "face_dimming": true
         },
         "fern_0": {
           "texture": "fern_0",
           "render_method": "alpha_test",
-          "ambient_occlusion": false,
+          "ambient_occlusion": 0.0,
           "face_dimming": true
         },
         "fern_0_01": {
           "texture": "fern_0_01",
           "render_method": "alpha_test",
-          "ambient_occlusion": false,
+          "ambient_occlusion": 0.0,
           "face_dimming": true
         },
         "fern_0_02": {
           "texture": "fern_0_02",
           "render_method": "alpha_test",
-          "ambient_occlusion": false,
+          "ambient_occlusion": 0.0,
           "face_dimming": true
         },
         "flower_pot": {
           "texture": "flower_pot_l_1",
           "render_method": "alpha_test",
-          "ambient_occlusion": false,
+          "ambient_occlusion": 0.0,
           "face_dimming": true
         }
       },
-      "tag:cit:two_height": {},
+      "minecraft:tags": ["cit:two_height"],
       "cit:rotation": {}
     },
     "permutations": [
@@ -81,10 +80,9 @@
           "minecraft:geometry": {
             "identifier": "geometry.cit.fern_0_wall"
           },
-          "minecraft:collision_box": {
-            "origin": [-4, 6, 0],
-            "size": [8, 5, 8]
-          },
+          "minecraft:collision_box": [
+            { "min": [4, 6, 8], "max": [12, 11, 16] }
+          ],
           "minecraft:selection_box": {
             "origin": [-4, 6, 0],
             "size": [8, 5, 8]
@@ -93,31 +91,31 @@
             "*": {
               "texture": "fern_0_01",
               "render_method": "alpha_test",
-              "ambient_occlusion": false,
+              "ambient_occlusion": 0.0,
               "face_dimming": true
             },
             "fern_0": {
               "texture": "fern_0",
               "render_method": "alpha_test",
-              "ambient_occlusion": false,
+              "ambient_occlusion": 0.0,
               "face_dimming": true
             },
             "fern_0_01": {
               "texture": "fern_0_01",
               "render_method": "alpha_test",
-              "ambient_occlusion": false,
+              "ambient_occlusion": 0.0,
               "face_dimming": true
             },
             "fern_0_02": {
               "texture": "fern_0_02",
               "render_method": "alpha_test",
-              "ambient_occlusion": false,
+              "ambient_occlusion": 0.0,
               "face_dimming": true
             },
             "flower_pot": {
               "texture": "flower_pot_l_0c",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             }
           }
@@ -146,31 +144,31 @@
             "*": {
               "texture": "fern_0_01",
               "render_method": "alpha_test",
-              "ambient_occlusion": false,
+              "ambient_occlusion": 0.0,
               "face_dimming": true
             },
             "fern_0": {
               "texture": "fern_0",
               "render_method": "alpha_test",
-              "ambient_occlusion": false,
+              "ambient_occlusion": 0.0,
               "face_dimming": true
             },
             "fern_0_01": {
               "texture": "fern_0_01",
               "render_method": "alpha_test",
-              "ambient_occlusion": false,
+              "ambient_occlusion": 0.0,
               "face_dimming": true
             },
             "fern_0_02": {
               "texture": "fern_0_02",
               "render_method": "alpha_test",
-              "ambient_occlusion": false,
+              "ambient_occlusion": 0.0,
               "face_dimming": true
             },
             "flower_pot": {
               "texture": "flower_pot_4",
               "render_method": "alpha_test",
-              "ambient_occlusion": false,
+              "ambient_occlusion": 0.0,
               "face_dimming": true
             }
           },
@@ -198,19 +196,19 @@
             "*": {
               "texture": "fern_0_01",
               "render_method": "alpha_test",
-              "ambient_occlusion": false,
+              "ambient_occlusion": 0.0,
               "face_dimming": true
             },
             "fern_0_01": {
               "texture": "fern_0_01",
               "render_method": "alpha_test",
-              "ambient_occlusion": false,
+              "ambient_occlusion": 0.0,
               "face_dimming": true
             },
             "flower_pot": {
               "texture": "flower_pot_4",
               "render_method": "alpha_test",
-              "ambient_occlusion": false,
+              "ambient_occlusion": 0.0,
               "face_dimming": true
             }
           },

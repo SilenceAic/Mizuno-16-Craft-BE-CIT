@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.80",
+  "format_version": "1.26.70",
   "minecraft:entity": {
     "description": {
       "identifier": "cit:potato_1",
@@ -67,17 +67,19 @@
         "width": 0.875,
         "height": 0.25
       },
-      "minecraft:custom_hit_test": [
-        {
-          "width": 0.875,
-          "height": 0.25,
-          "pivot": [
-            0.03125,
-            0.09375,
-            -0.03125
-          ]
-        }
-      ],
+      "minecraft:custom_hit_test": {
+        "hitboxes": [
+          {
+            "width": 0.875,
+            "height": 0.25,
+            "pivot": [
+              0.03125,
+              0.09375,
+              -0.03125
+            ]
+          }
+        ]
+      },
       "minecraft:damage_sensor": {
         "triggers": [
           {
@@ -91,10 +93,7 @@
       },
       "minecraft:persistent": {},
       "minecraft:physics": {},
-      "minecraft:pushable": {
-        "is_pushable": false,
-        "is_pushable_by_piston": true
-      },
+      "minecraft:pushable_by_block": {},
       "minecraft:conditional_bandwidth_optimization": {},
       "minecraft:is_stackable": {},
       "minecraft:push_through": {

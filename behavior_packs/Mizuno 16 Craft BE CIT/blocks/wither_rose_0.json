@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.110",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "cit:wither_rose_0",
@@ -29,10 +29,9 @@
           "inventory": "q.block_state('minecraft:block_face') != 'up'"
         }
       },
-      "minecraft:collision_box": {
-        "origin": [-2.5, 0, -2.5],
-        "size": [5, 7, 5]
-      },
+      "minecraft:collision_box": [
+        { "min": [5.5, 0, 5.5], "max": [10.5, 7, 10.5] }
+      ],
       "minecraft:selection_box": {
         "origin": [-2.5, 0, -2.5],
         "size": [5, 7, 5]
@@ -41,25 +40,25 @@
         "*": {
           "texture": "wither_rose_0",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": false
         },
         "wither_rose_0": {
           "texture": "wither_rose_0",
           "render_method": "alpha_test",
-          "ambient_occlusion": false,
+          "ambient_occlusion": 0.0,
           "face_dimming": false
         },
         "wither_rose_0_01": {
           "texture": "wither_rose_0_01",
           "render_method": "alpha_test",
-          "ambient_occlusion": false,
+          "ambient_occlusion": 0.0,
           "face_dimming": false
         },
         "wither_rose_0_02": {
           "texture": "wither_rose_0_02",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": false
         }
       },

@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.110",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "cit:sunflower_0",
@@ -31,10 +31,9 @@
           "inventory": "q.block_state('minecraft:block_face') != 'up'"
         }
       },
-      "minecraft:collision_box": {
-        "origin": [-3, 0, -3],
-        "size": [6, 16, 6]
-      },
+      "minecraft:collision_box": [
+        { "min": [5, 0, 5], "max": [11, 16, 11] }
+      ],
       "minecraft:selection_box": {
         "origin": [-3, 0, -3],
         "size": [6, 16, 6]
@@ -43,37 +42,37 @@
         "*": {
           "texture": "flower_pot_l_0c",
           "render_method": "alpha_test_single_sided",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": false
         },
         "flower_pot": {
           "texture": "flower_pot_l_0c",
           "render_method": "alpha_test_single_sided",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         },
         "plant_top": {
           "texture": "cit:sunflower_0_top",
           "render_method": "alpha_test_single_sided",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         },
         "plant_bottom": {
           "texture": "cit:sunflower_0_bottom",
           "render_method": "alpha_test_single_sided",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         },
         "sunflower_front": {
           "texture": "cit:sunflower_0_front",
           "render_method": "alpha_test_single_sided",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         },
         "sunflower_back": {
           "texture": "cit:sunflower_0_back",
           "render_method": "alpha_test_single_sided",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         }
       },
@@ -84,7 +83,7 @@
           }
         ]
       },
-      "tag:cit:two_height": {},
+      "minecraft:tags": ["cit:two_height"],
       "cit:rotation": {},
       "cit:multiblock": {},
       "cit:multidestory": {}
@@ -102,10 +101,9 @@
               "up_67_5": "math.mod(q.block_state('cit:rotation'), 4) == 3"
             }
           },
-          "minecraft:collision_box": {
-            "origin": [-4, 0, -4],
-            "size": [8, 7, 8]
-          },
+          "minecraft:collision_box": [
+            { "min": [4, 0, 4], "max": [12, 7, 12] }
+          ],
           "minecraft:selection_box": {
             "origin": [-3, 0, -3],
             "size": [6, 16, 6]

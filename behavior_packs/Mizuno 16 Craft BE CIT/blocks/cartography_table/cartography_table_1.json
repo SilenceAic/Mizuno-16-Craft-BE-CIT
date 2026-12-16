@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.130",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "cit:cartography_table_1",
@@ -43,42 +43,9 @@
         }
       },
       "minecraft:collision_box": [
-        {
-          "origin": [
-            -4.5,
-            5,
-            -4.5
-          ],
-          "size": [
-            9,
-            9,
-            9
-          ]
-        },
-        {
-          "origin": [
-            -3,
-            0,
-            -3
-          ],
-          "size": [
-            6,
-            1,
-            6
-          ]
-        },
-        {
-          "origin": [
-            -1,
-            14,
-            -1
-          ],
-          "size": [
-            2,
-            2,
-            2
-          ]
-        }
+        { "min": [3.5, 5, 3.5], "max": [12.5, 14, 12.5] },
+        { "min": [5, 0, 5], "max": [11, 1, 11] },
+        { "min": [7, 14, 7], "max": [9, 16, 9] }
       ],
       "minecraft:selection_box": {
         "origin": [
@@ -99,11 +66,11 @@
         "globe_0": {
           "texture": "cit:globe_0",
           "render_method": "alpha_test_single_sided",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         }
       },
-      "tag:cit:two_states": {},
+      "minecraft:tags": ["cit:two_states"],
       "cit:dynamic_state": {},
       "cit:rotation": {}
     },
@@ -118,7 +85,7 @@
             "globe_0": {
               "texture": "cit:globe_0a",
               "render_method": "alpha_test_single_sided",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             }
           }

@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.130",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "cit:stone_0",
@@ -37,66 +37,11 @@
         }
       },
       "minecraft:collision_box": [
-        {
-          "origin": [
-            -6,
-            0,
-            -4
-          ],
-          "size": [
-            4,
-            4,
-            4
-          ]
-        },
-        {
-          "origin": [
-            -1,
-            0,
-            2
-          ],
-          "size": [
-            2,
-            2,
-            2
-          ]
-        },
-        {
-          "origin": [
-            3,
-            0,
-            3
-          ],
-          "size": [
-            3,
-            3,
-            3
-          ]
-        },
-        {
-          "origin": [
-            1,
-            0,
-            -1
-          ],
-          "size": [
-            1,
-            1,
-            1
-          ]
-        },
-        {
-          "origin": [
-            -6,
-            0,
-            2
-          ],
-          "size": [
-            1,
-            1,
-            1
-          ]
-        }
+        { "min": [10, 0, 4], "max": [14, 4, 8] },
+        { "min": [7, 0, 10], "max": [9, 2, 12] },
+        { "min": [2, 0, 11], "max": [5, 3, 14] },
+        { "min": [6, 0, 7], "max": [7, 1, 8] },
+        { "min": [13, 0, 10], "max": [14, 1, 11] }
       ],
       "minecraft:selection_box": {
         "origin": [
@@ -114,7 +59,7 @@
         "*": {
           "texture": "stone",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         }
       },

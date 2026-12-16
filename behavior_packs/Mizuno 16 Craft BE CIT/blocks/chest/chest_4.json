@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.130",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "cit:chest_4",
@@ -38,54 +38,10 @@
         }
       },
       "minecraft:collision_box": [
-        {
-          "origin": [
-            -6,
-            0,
-            -6
-          ],
-          "size": [
-            8,
-            5,
-            6
-          ]
-        },
-        {
-          "origin": [
-            -2.5,
-            1.5,
-            -6.5
-          ],
-          "size": [
-            1,
-            2,
-            1
-          ]
-        },
-        {
-          "origin": [
-            1,
-            0,
-            1
-          ],
-          "size": [
-            5,
-            6,
-            5
-          ]
-        },
-        {
-          "origin": [
-            1.5,
-            7,
-            1.5
-          ],
-          "size": [
-            4,
-            1,
-            4
-          ]
-        }
+        { "min": [6, 0, 2], "max": [14, 5, 8] },
+        { "min": [9.5, 1.5, 1.5], "max": [10.5, 3.5, 2.5] },
+        { "min": [2, 0, 9], "max": [7, 6, 14] },
+        { "min": [2.5, 7, 9.5], "max": [6.5, 8, 13.5] }
       ],
       "minecraft:selection_box": {
         "origin": [
@@ -103,13 +59,13 @@
         "*": {
           "texture": "chest_4",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         },
         "chest_4_01": {
           "texture": "chest_4_01",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         }
       },

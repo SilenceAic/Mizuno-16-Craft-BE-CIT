@@ -93,12 +93,8 @@ components.set("cit:switch", {
 
 components.set("cit:multiblock", {
   beforeOnPlayerPlace(event, componentData) {
-    console.warn(`[CustomComponent] cit:multiblock 组件被调用`);
     const { player, permutationToPlace } = event;
-    if (!player) {
-      console.warn(`[CustomComponent] 没有玩家信息，退出`);
-      return;
-    }
+    if (!player) return;
 
     const playerYRotation = player.getRotation().y;
     const rotation = getPreciseRotation(playerYRotation);
@@ -133,7 +129,8 @@ components.set("cit:multiblock", {
   },
 });
 
-components.set("cit:legacy_multiblock", {
+// 旧版双层方块的兼容实现。当前方块均未引用 cit:legacy_multiblock，避免注册未绑定的组件。
+export const legacyMultiblock = {
   beforeOnPlayerPlace(event) {
     const { block, player, permutationToPlace, dimension } = event;
     if (!player) return;
@@ -209,7 +206,7 @@ components.set("cit:legacy_multiblock", {
       event.cancel = true;
     }
   },
-});
+};
 
 components.set("cit:multidestory", {
   onPlayerBreak(event) {
@@ -226,10 +223,42 @@ components.set("cit:multidestory", {
   },
 });
 
+// 断线后旧 Player 对象无法写入。把原权限保存在玩家身上，重连或重生时也能恢复。
+const sleepPermissions = "cit:sleep_input_permissions";
+const sleepTimeouts = new Map();
+const sleepHud = [0, 1, 2, 4, 5, 6, 8, 12];
+
+function cancelSleepTimeout(playerId) {
+  const runId = sleepTimeouts.get(playerId);
+  if (runId !== undefined) system.clearRun(runId);
+  sleepTimeouts.delete(playerId);
+}
+
+/** @param {server.Player} player */
+function restoreSleepControls(player) {
+  const saved = player.getDynamicProperty(sleepPermissions);
+  if (typeof saved !== "number") return;
+  const { Camera, Movement } = server.InputPermissionCategory;
+  player.inputPermissions.setPermissionCategory(Movement, (saved & Movement) !== 0);
+  player.inputPermissions.setPermissionCategory(Camera, (saved & Camera) !== 0);
+  player.setDynamicProperty(sleepPermissions, undefined);
+  try {
+    player.camera.clear();
+    player.onScreenDisplay.setHudVisibility(server.HudVisibility.Reset, sleepHud);
+  } catch (error) {
+    console.warn(`[CIT] 恢复睡眠视角失败: ${error}`);
+  }
+}
+
+world.afterEvents.playerSpawn.subscribe(({ player }) => {
+  cancelSleepTimeout(player.id);
+  restoreSleepControls(player);
+});
+
 components.set("cit:bed_sleep", {
   onPlayerInteract(event) {
     const { block, player } = event;
-    if (!player) return;
+    if (!player || sleepTimeouts.has(player.id)) return;
 
     const dimension = player.dimension;
     const location = block.location;
@@ -294,58 +323,45 @@ components.set("cit:bed_sleep", {
 
       const bedEntity = dimension.spawnEntity("cit:bed_entity", rideLocation);
 
-      const rideable = bedEntity.getComponent("rideable");
-      if (rideable) {
-        rideable.addRider(player);
-      }
-
       const rotationMapping = { north: 0, west: -90, south: 180, east: 90 };
       const rotation = rotationMapping[direction] || 0;
-      bedEntity.runCommand(`tp @s ~~~ ${rotation} 0`);
-
-      const rideable2 = bedEntity.getComponent("rideable");
-      const riders = rideable2.getRiders();
-
-      if (riders.length > 0) {
-        startSleepSequence(riders[0], bedEntity, originalPlayerRotation);
+      bedEntity.setRotation({ x: 0, y: rotation });
+      const rideable = bedEntity.getComponent(server.EntityComponentTypes.Rideable);
+      if (!rideable?.addRider(player)) {
+        bedEntity.remove();
+        return;
       }
+      startSleepSequence(player, bedEntity, originalPlayerRotation);
 
+      /** @param {server.Player} playerEntity */
       function startSleepSequence(playerEntity, rideEntity, savedRotation) {
         try {
-          if (typeof playerEntity.runCommandAsync === "function") {
-            playerEntity
-              .runCommandAsync(
-                "execute at @e[type=cit:bed_entity,c=1] run camera @s set minecraft:free pos ^^0.625^-1 rot -33.75 ~"
-              )
-              .then(() => {
-                playerEntity.runCommand(
-                  "execute at @e[type=cit:bed_entity,c=1] run camera @s set minecraft:free ease 5 in_out_quad pos ^^0.625^-1.5 rot 33.75 ~"
-                );
-              });
-          } else {
-            const result1 = playerEntity.runCommand(
-              "execute at @e[type=cit:bed_entity,c=1] run camera @s set minecraft:free pos ^^0.625^-1 rot -33.75 ~"
+          playerEntity.runCommand(
+            "execute at @e[type=cit:bed_entity,c=1] run camera @s set minecraft:free pos ^^0.625^-1 rot -33.75 ~"
+          );
+          system.runTimeout(() => {
+            if (!playerEntity.isValid || !rideEntity.isValid) return;
+            playerEntity.runCommand(
+              "execute at @e[type=cit:bed_entity,c=1] run camera @s set minecraft:free ease 5 in_out_quad pos ^^0.625^-1.5 rot 33.75 ~"
             );
-
-            system.runTimeout(() => {
-              const result2 = playerEntity.runCommand(
-                "execute at @e[type=cit:bed_entity,c=1] run camera @s set minecraft:free ease 5 in_out_quad pos ^^0.625^-1.5 rot 33.75 ~"
-              );
-            }, 1);
-          }
+          }, 1);
         } catch (e) {}
 
         skipNightSequence(playerEntity, rideEntity, savedRotation);
       }
 
+      /** @param {server.Player} playerEntity */
       function skipNightSequence(playerEntity, rideEntity, savedRotation) {
         playerEntity.playAnimation("animation.cit.player.sleep");
 
-        playerEntity.runCommand("inputpermission set @s camera disabled");
-        playerEntity.runCommand("inputpermission set @s movement disabled");
+        const permissions = playerEntity.inputPermissions;
+        const { Camera, Movement } = server.InputPermissionCategory;
+        const cameraEnabled = permissions.isPermissionCategoryEnabled(Camera);
+        const movementEnabled = permissions.isPermissionCategoryEnabled(Movement);
+        playerEntity.setDynamicProperty(sleepPermissions, (cameraEnabled ? Camera : 0) | (movementEnabled ? Movement : 0));
 
         try {
-          playerEntity.onScreenDisplay.setHudVisibility(0, [0, 1, 2, 4, 5, 6, 8, 12]);
+          playerEntity.onScreenDisplay.setHudVisibility(server.HudVisibility.Hide, sleepHud);
         } catch (e) {}
 
         playerEntity.onScreenDisplay.setActionBar({ translate: "sleep.skipping_night" });
@@ -361,22 +377,28 @@ components.set("cit:bed_sleep", {
           });
         } catch (e) {}
 
-        system.runTimeout(() => {
+        const playerId = playerEntity.id;
+        const wakeUp = system.runTimeout(() => {
+          sleepTimeouts.delete(playerId);
+          if (!playerEntity.isValid) return;
           try {
             const currentTime = world.getTimeOfDay();
             const newTime = world.getAbsoluteTime() + (25000 - currentTime);
             world.setAbsoluteTime(newTime);
             world.setTimeOfDay(1000);
-            playerEntity.runCommand("weather clear 18000");
+            // /weather uses seconds, Dimension.setWeather uses ticks.
+            dimension.setWeather(server.WeatherType.Clear, 18000 * server.TicksPerSecond);
+          } finally {
+            // Restore the previous permissions even if changing the world clock or weather fails.
+            restoreSleepControls(playerEntity);
 
-            try {
-              playerEntity.camera.clear();
-            } catch (e) {}
+            if (rideEntity.isValid) {
+              rideEntity.getComponent(server.EntityComponentTypes.Rideable)?.ejectRiders();
+            }
 
             try {
               const bedLocation = block.location;
-              const blockPart = block.permutation.getState("cit:multiblock_index") || 0;
-              const direction = block.permutation.getState("cit:rotation") || "north";
+              const direction = block.permutation.getState("minecraft:cardinal_direction") || "north";
 
               let wakeUpX = bedLocation.x + 0.5;
               let wakeUpY = bedLocation.y;
@@ -384,16 +406,16 @@ components.set("cit:bed_sleep", {
 
               switch (direction) {
                 case "north":
-                  wakeUpX += blockPart === 0 ? 1.5 : 1.5;
+                  wakeUpX += 1.5;
                   break;
                 case "south":
-                  wakeUpX += blockPart === 0 ? -0.5 : -0.5;
+                  wakeUpX -= 0.5;
                   break;
                 case "east":
-                  wakeUpZ += blockPart === 0 ? 1.5 : 1.5;
+                  wakeUpZ += 1.5;
                   break;
                 case "west":
-                  wakeUpZ += blockPart === 0 ? -0.5 : -0.5;
+                  wakeUpZ -= 0.5;
                   break;
               }
 
@@ -402,19 +424,11 @@ components.set("cit:bed_sleep", {
                 { dimension: playerEntity.dimension, rotation: savedRotation }
               );
             } catch (e) {}
-
-            if (rideEntity && rideEntity.isValid) {
-              rideEntity.runCommand("ride @s evict_riders");
-            }
-
-            playerEntity.runCommand("inputpermission set @s movement enabled");
-            playerEntity.runCommand("inputpermission set @s camera enabled");
-
-            try {
-              playerEntity.onScreenDisplay.setHudVisibility(1, [0, 1, 2, 4, 5, 6, 8, 12]);
-            } catch (e) {}
-          } catch (e) {}
+          }
         }, 100);
+        sleepTimeouts.set(playerId, wakeUp);
+        permissions.setPermissionCategory(Camera, false);
+        permissions.setPermissionCategory(Movement, false);
       }
     } catch (e) {}
   },
@@ -537,32 +551,30 @@ components.set("cit:particle", {
   },
 });
 
-const MINECRAFT_PHYSICS = {
-  GRAVITY: 0.08,
-  DRAG: 0.02,
-  TERMINAL_VELOCITY: 3.92,
-  BED_BOUNCE_RATIO: 0.66,
-};
-
 const BOUNCE_CONFIG = {
+  BED_BOUNCE_RATIO: 0.66,
   MIN_IMPACT_SPEED: 0.05,
   COOLDOWN_TICKS: 1,
   IMPULSE_FACTOR: 1.0,
   FALL_DAMAGE_PROTECTION_DURATION: 1,
   FALL_DAMAGE_PROTECTION_LEVEL: 255,
-  STILL_THRESHOLD: 0.01,
-  STILL_DURATION_TICKS: 10,
 };
 
 const playerLastVelocity = new Map();
 
 const playerBounceSession = new Map();
 
+world.afterEvents.playerLeave.subscribe(({ playerId }) => {
+  cancelSleepTimeout(playerId);
+  playerLastVelocity.delete(playerId);
+  playerBounceSession.delete(playerId);
+});
+
 function calculateBedBounceVelocity(impactSpeed) {
   if (impactSpeed < BOUNCE_CONFIG.MIN_IMPACT_SPEED) {
     return 0;
   }
-  return impactSpeed * MINECRAFT_PHYSICS.BED_BOUNCE_RATIO;
+  return impactSpeed * BOUNCE_CONFIG.BED_BOUNCE_RATIO;
 }
 
 system.runInterval(() => {
@@ -582,35 +594,23 @@ system.runInterval(() => {
 
         if (!blockBelow) continue;
 
-        const isCustomBed = blockBelow.hasTag("cit:bed");
-        const isVanillaBed = blockBelow.typeId === "minecraft:bed";
-        const bedType = isCustomBed ? "自定义床" : isVanillaBed ? "原版床" : null;
-
-        if (isCustomBed || isVanillaBed) {
-          if (!player.bedBounceState) {
-            player.bedBounceState = {
-              lastBounceTick: -999,
-              hasBounced: false,
-            };
-          }
-
+        if (blockBelow.hasTag("cit:bed")) {
           if (!playerBounceSession.has(player.id)) {
             playerBounceSession.set(player.id, {
-              isActive: false,
-              stillTicks: 0,
-              bounceData: [],
+              lastBounceTick: -999,
+              hasBounced: false,
             });
           }
 
           const session = playerBounceSession.get(player.id);
           const lastVelocity = playerLastVelocity.get(player.id) || { y: 0 };
           const currentTick = system.currentTick;
-          const timeSinceLastBounce = currentTick - player.bedBounceState.lastBounceTick;
+          const timeSinceLastBounce = currentTick - session.lastBounceTick;
 
           const wasFalling = lastVelocity.y < -0.02;
           const isDecelerating = velocity.y > lastVelocity.y;
           const cooldownPassed = timeSinceLastBounce >= BOUNCE_CONFIG.COOLDOWN_TICKS;
-          const notBouncedYet = !player.bedBounceState.hasBounced;
+          const notBouncedYet = !session.hasBounced;
 
           const shouldBounce = wasFalling && isDecelerating && cooldownPassed && notBouncedYet;
 
@@ -622,7 +622,7 @@ system.runInterval(() => {
               const currentVerticalSpeed = velocity.y;
               const velocityChange = bounceSpeed - currentVerticalSpeed;
 
-              if (isCustomBed && velocityChange > 0) {
+              if (velocityChange > 0) {
                 try {
                   player.clearVelocity();
                   player.applyImpulse({
@@ -632,6 +632,7 @@ system.runInterval(() => {
                   });
 
                   system.run(() => {
+                    if (!player.isValid) return;
                     try {
                       const checkVelocity = player.getVelocity();
                       const delta = bounceSpeed - checkVelocity.y;
@@ -661,77 +662,22 @@ system.runInterval(() => {
                   pitch,
                 });
 
-                player.runCommand(
-                  `effect @s resistance ${BOUNCE_CONFIG.FALL_DAMAGE_PROTECTION_DURATION} ${BOUNCE_CONFIG.FALL_DAMAGE_PROTECTION_LEVEL} true`
-                );
+                player.addEffect("resistance", BOUNCE_CONFIG.FALL_DAMAGE_PROTECTION_DURATION * server.TicksPerSecond, {
+                  amplifier: BOUNCE_CONFIG.FALL_DAMAGE_PROTECTION_LEVEL,
+                  showParticles: false,
+                });
               }
 
-              player.bedBounceState.hasBounced = true;
-              player.bedBounceState.lastBounceTick = currentTick;
-
-              session.isActive = true;
-              session.stillTicks = 0;
-
-              const actualBounceSpeed = isVanillaBed ? velocity.y : bounceSpeed;
-              const bounceRatio = (actualBounceSpeed / impactSpeed) * 100;
-              session.bounceData.push({
-                impactSpeed: lastVelocity.y,
-                bounceSpeed: actualBounceSpeed,
-                bounceRatio: bounceRatio,
-                velocityChange: velocityChange,
-                timeSinceLastBounce: timeSinceLastBounce,
-              });
-
-              console.log(
-                `[${bedType}] 玩家: ${player.name} | ` +
-                  `冲击速度: ${lastVelocity.y.toFixed(8)} m/tick | ` +
-                  `反弹速度: ${actualBounceSpeed.toFixed(8)} m/tick | ` +
-                  `反弹比例: ${bounceRatio.toFixed(5)}% | ` +
-                  `速度变化: ${velocityChange.toFixed(4)} m/tick | ` +
-                  `重力常数: ${MINECRAFT_PHYSICS.GRAVITY} | ` +
-                  `空气阻力: ${MINECRAFT_PHYSICS.DRAG} | ` +
-                  `冷却间隔: ${timeSinceLastBounce} ticks`
-              );
+              session.hasBounced = true;
+              session.lastBounceTick = currentTick;
             }
           }
 
-          if (velocity.y >= 0.05 && player.bedBounceState.hasBounced) {
-            player.bedBounceState.hasBounced = false;
-          }
-
-          const isStill = Math.abs(velocity.y) < BOUNCE_CONFIG.STILL_THRESHOLD;
-
-          if (session.isActive) {
-            if (isStill) {
-              session.stillTicks++;
-
-              if (session.stillTicks >= BOUNCE_CONFIG.STILL_DURATION_TICKS) {
-                console.log(
-                  `[${bedType}] 玩家: ${player.name} | ` +
-                    `弹跳已停止 | ` +
-                    `总弹跳次数: ${session.bounceData.length} | ` +
-                    `静止速度: ${velocity.y.toFixed(4)} m/tick`
-                );
-
-                session.isActive = false;
-                session.stillTicks = 0;
-                session.bounceData = [];
-              }
-            } else {
-              session.stillTicks = 0;
-            }
+          if (velocity.y >= 0.05 && session.hasBounced) {
+            session.hasBounced = false;
           }
         } else {
-          if (player.bedBounceState) {
-            player.bedBounceState = {
-              lastBounceTick: -999,
-              hasBounced: false,
-            };
-          }
-
-          if (playerBounceSession.has(player.id)) {
-            playerBounceSession.delete(player.id);
-          }
+          playerBounceSession.delete(player.id);
         }
 
         const latestVelocity = player.getVelocity();

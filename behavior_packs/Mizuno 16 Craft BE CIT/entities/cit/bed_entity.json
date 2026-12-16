@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.50",
+  "format_version": "1.26.70",
   "minecraft:entity": {
     "description": {
       "identifier": "cit:bed_entity",
@@ -69,15 +69,17 @@
         "seat_count": 1,
         "pull_in_entities": true,
         "rider_can_interact": false,
-        "seats": {
-          "position": [
-            0.0,
-            0.0,
-            0.0
-          ],
-          "lock_rider_rotation": 45,
-          "rotate_rider_by": "q.ride_body_y_rotation"
-        }
+        "seats": [
+          {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "lock_rider_rotation": 45,
+            "rotate_rider_by": "q.ride_body_y_rotation"
+          }
+        ]
       },
       "minecraft:custom_hit_test": {
         "hitboxes": [
@@ -96,10 +98,6 @@
         "has_collision": false,
         "has_gravity": false
       },
-      "minecraft:pushable": {
-        "is_pushable": false,
-        "is_pushable_by_piston": false
-      },
       "minecraft:damage_sensor": {
         "triggers": [
           {
@@ -107,7 +105,7 @@
           }
         ]
       },
-      "minecraft:fire_immune": true,
+      "minecraft:fire_immune": {},
       "minecraft:knockback_resistance": {
         "value": 1.0
       },

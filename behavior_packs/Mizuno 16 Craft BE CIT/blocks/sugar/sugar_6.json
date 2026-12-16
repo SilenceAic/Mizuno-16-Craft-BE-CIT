@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.110",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "cit:sugar_6",
@@ -28,10 +28,9 @@
           "inventory": "q.block_state('minecraft:block_face') != 'up'"
         }
       },
-      "minecraft:collision_box": {
-        "origin": [-3.5, 0, -3.5],
-        "size": [7, 11, 7]
-      },
+      "minecraft:collision_box": [
+        { "min": [4.5, 0, 4.5], "max": [11.5, 11, 11.5] }
+      ],
       "minecraft:selection_box": {
         "origin": [-3.5, 0, -3.5],
         "size": [7, 11, 7]
@@ -40,19 +39,19 @@
         "*": {
           "texture": "sugar_6",
           "render_method": "blend",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         },
         "sugar_6_jar": {
           "texture": "sugar_6_jar",
           "render_method": "blend",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         },
         "sugar_6": {
           "texture": "sugar_6",
           "render_method": "blend",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         }
       },

@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.130",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "cit:crafting_table_5",
@@ -31,10 +31,9 @@
           "inventory": "q.block_state('minecraft:block_face') != 'up'"
         }
       },
-      "minecraft:collision_box": {
-        "origin": [-7, 0, -5],
-        "size": [14, 6, 10]
-      },
+      "minecraft:collision_box": [
+        { "min": [1, 0, 3], "max": [15, 6, 13] }
+      ],
       "minecraft:selection_box": {
         "origin": [-7, 0, -5],
         "size": [14, 6, 10]
@@ -43,13 +42,13 @@
         "*": {
           "texture": "crafting_table_5",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         },
         "tool": {
           "texture": "crafting_table_tool",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         }
       },
@@ -77,10 +76,9 @@
               "inventory": "q.block_state('minecraft:block_face') != 'up'"
             }
           },
-          "minecraft:collision_box": {
-            "origin": [-7, 0, -5],
-            "size": [14, 6, 10]
-          },
+          "minecraft:collision_box": [
+            { "min": [1, 0, 3], "max": [15, 6, 13] }
+          ],
           "minecraft:selection_box": {
             "origin": [-7, 0, -5],
             "size": [14, 6, 10]
@@ -89,13 +87,13 @@
             "*": {
               "texture": "crafting_table_5a",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "tool": {
               "texture": "crafting_table_toola",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             }
           }

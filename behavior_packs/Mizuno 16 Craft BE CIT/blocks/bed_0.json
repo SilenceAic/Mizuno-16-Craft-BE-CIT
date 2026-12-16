@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.50",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "cit:bed_0",
@@ -30,44 +30,37 @@
             "texture": "bed_0",
             "render_method": "alpha_test",
             "face_dimming": true,
-            "ambient_occlusion": true
+            "ambient_occlusion": 1.0
           },
           "bed_0_01": {
             "texture": "bed_white",
             "render_method": "alpha_test",
             "face_dimming": true,
-            "ambient_occlusion": true
+            "ambient_occlusion": 1.0
           }
         }
+      },
+      "minecraft:geometry": {
+        "identifier": "geometry.bed_bottom"
       },
       "minecraft:material_instances": {
         "*": {
           "texture": "bed_0",
           "render_method": "alpha_test",
           "face_dimming": true,
-          "ambient_occlusion": true
+          "ambient_occlusion": 1.0
         },
         "bed_0_01": {
           "texture": "bed_white",
           "render_method": "alpha_test",
           "face_dimming": true,
-          "ambient_occlusion": true
+          "ambient_occlusion": 1.0
         }
       },
-      "tag:cit:bed": {},
-      "tag:cit:bed_0": {},
-      "minecraft:collision_box": {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          9,
-          16
-        ]
-      },
+      "minecraft:tags": ["cit:bed", "cit:bed_0"],
+      "minecraft:collision_box": [
+        { "min": [0, 0, 0], "max": [16, 9, 16] }
+      ],
       "minecraft:selection_box": {
         "origin": [
           -8,
@@ -81,7 +74,7 @@
         ]
       },
       "minecraft:destructible_by_mining": {
-        "seconds_to_destroy": 0.4
+        "base_time_to_destroy": 8
       },
       "minecraft:destructible_by_explosion": {
         "explosion_resistance": 1.0
@@ -153,14 +146,6 @@
         "condition": "q.block_state('cit:multiblock_index') != 0",
         "components": {
           "minecraft:loot": "loot_tables/empty.json"
-        }
-      },
-      {
-        "condition": "q.block_state('cit:multiblock_index') == 0",
-        "components": {
-          "minecraft:geometry": {
-            "identifier": "geometry.bed_bottom"
-          }
         }
       },
       {

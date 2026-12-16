@@ -712,6 +712,7 @@ function IsEnable(input) {
 
 function QueryFoothold(source, range, height, limit) {
     
+    /** @type {server.Vector3} */
     let output = Vector.CONSTANT_ZERO;
     
     const maxRepeat = 1024;

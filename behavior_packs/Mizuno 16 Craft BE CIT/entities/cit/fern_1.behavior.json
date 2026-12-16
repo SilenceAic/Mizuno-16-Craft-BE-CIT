@@ -1,5 +1,5 @@
 {
-	"format_version": "1.21.60",
+	"format_version": "1.26.70",
 	"minecraft:entity": {
 		"description": {
 			"identifier": "cit:fern_1",
@@ -59,9 +59,7 @@
 				"has_gravity": false,
 				"has_collision": true
 			},
-			"minecraft:pushable": {
-				"is_pushable": false
-			},
+			"minecraft:pushable_by_block": {},
 			"minecraft:push_through": {
 				"value": 0
 			},

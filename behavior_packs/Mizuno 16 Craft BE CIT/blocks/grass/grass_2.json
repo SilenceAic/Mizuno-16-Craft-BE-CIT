@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.110",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "cit:grass_2",
@@ -31,10 +31,7 @@
           "inventory": "q.block_state('minecraft:block_face') != 'up'"
         }
       },
-      "minecraft:collision_box": {
-        "origin": [0, 0, 0],
-        "size": [0, 0, 0]
-      },
+      "minecraft:collision_box": false,
       "minecraft:selection_box": {
         "origin": [-8, 0, -8],
         "size": [16, 1, 16]
@@ -43,25 +40,25 @@
         "*": {
           "texture": "grass_2",
           "render_method": "alpha_test_single_sided",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         },
         "grass_2_01": {
           "texture": "grass_2_01",
           "render_method": "alpha_test_single_sided",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": false
         },
         "grass_2_02": {
           "texture": "grass_2_02",
           "render_method": "alpha_test_single_sided",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": false
         },
         "grass_2_03": {
           "texture": "grass_2_03",
           "render_method": "alpha_test_single_sided",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": false
         }
       },

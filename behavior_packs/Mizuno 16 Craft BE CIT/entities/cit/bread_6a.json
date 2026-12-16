@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.80",
+  "format_version": "1.26.70",
   "minecraft:entity": {
     "description": {
       "identifier": "cit:bread_6a",
@@ -102,10 +102,7 @@
       },
       "minecraft:physics": {},
       "minecraft:persistent": {},
-      "minecraft:pushable": {
-        "is_pushable": false,
-        "is_pushable_by_piston": true
-      },
+      "minecraft:pushable_by_block": {},
       "minecraft:conditional_bandwidth_optimization": {},
       "minecraft:is_stackable": {},
       "minecraft:push_through": {

@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.130",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "cit:skeleton_skull_0",
@@ -61,18 +61,9 @@
           "inventory": "q.block_state('minecraft:block_face') != 'up'"
         }
       },
-      "minecraft:collision_box": {
-        "origin": [
-          -4,
-          0,
-          -4
-        ],
-        "size": [
-          8,
-          8,
-          8
-        ]
-      },
+      "minecraft:collision_box": [
+        { "min": [4, 0, 4], "max": [12, 8, 12] }
+      ],
       "minecraft:selection_box": {
         "origin": [
           -4,
@@ -89,7 +80,7 @@
         "*": {
           "texture": "skeleton_skull_0",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         }
       },

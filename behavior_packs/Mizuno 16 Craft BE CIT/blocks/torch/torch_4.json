@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.130",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "cit:torch_4",
@@ -35,10 +35,9 @@
           "inventory": "q.block_state('minecraft:block_face') != 'up' && q.block_state('minecraft:block_face') != 'east' && q.block_state('minecraft:block_face') != 'south' && q.block_state('minecraft:block_face') != 'west' && q.block_state('minecraft:block_face') != 'north'"
         }
       },
-      "minecraft:collision_box": {
-        "origin": [-2.5, 0, -2.5],
-        "size": [5, 15, 5]
-      },
+      "minecraft:collision_box": [
+        { "min": [5.5, 0, 5.5], "max": [10.5, 15, 10.5] }
+      ],
       "minecraft:selection_box": {
         "origin": [-2.5, 0, -2.5],
         "size": [5, 15, 5]
@@ -47,7 +46,7 @@
         "*": {
           "texture": "torch_4",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         }
       },
@@ -61,7 +60,7 @@
       "cit:rotation": {},
       "cit:dynamic_state": {},
       "cit:switch": {},
-      "tag:cit:three_states": {}
+      "minecraft:tags": ["cit:three_states"]
     },
     "permutations": [
       {
@@ -85,13 +84,12 @@
       {
         "condition": "q.block_state('minecraft:block_face') == 'east' || q.block_state('minecraft:block_face') == 'south' || q.block_state('minecraft:block_face') == 'west' || q.block_state('minecraft:block_face') == 'north'",
         "components": {
-          "minecraft:collision_box": {
-            "origin": [-2.5, 4, 0],
-            "size": [5, 15, 5]
-          },
+          "minecraft:collision_box": [
+            { "min": [5.5, 4, 8], "max": [10.5, 19, 13] }
+          ],
           "minecraft:selection_box": {
             "origin": [-2.5, 4, 0],
-            "size": [5, 15, 5]
+            "size": [5.0, 12, 5]
           }
         }
       },
@@ -102,13 +100,13 @@
             "*": {
               "texture": "torch_4a",
               "render_method": "blend",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "torch_holder": {
               "texture": "torch_holder",
               "render_method": "blend",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             }
           }
@@ -121,13 +119,13 @@
             "*": {
               "texture": "torch_4b",
               "render_method": "blend",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "torch_holder": {
               "texture": "torch_holder",
               "render_method": "blend",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             }
           }
@@ -140,13 +138,13 @@
             "*": {
               "texture": "torch_4",
               "render_method": "blend",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "torch_holder": {
               "texture": "torch_holder",
               "render_method": "blend",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             }
           }
@@ -160,13 +158,13 @@
             "*": {
               "texture": "torch_4a_e",
               "render_method": "blend",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "torch_holder": {
               "texture": "torch_holder",
               "render_method": "blend",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             }
           }
@@ -180,13 +178,13 @@
             "*": {
               "texture": "torch_4b_e",
               "render_method": "blend",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "torch_holder": {
               "texture": "torch_holder",
               "render_method": "blend",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             }
           }
@@ -200,13 +198,13 @@
             "*": {
               "texture": "torch_4_e",
               "render_method": "blend",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "torch_holder": {
               "texture": "torch_holder",
               "render_method": "blend",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             }
           }

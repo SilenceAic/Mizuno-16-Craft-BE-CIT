@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.110",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "cit:cactus_1",
@@ -28,10 +28,9 @@
           "inventory": "q.block_state('minecraft:block_face') != 'up'"
         }
       },
-      "minecraft:collision_box": {
-        "origin": [-4, 0, -4],
-        "size": [8, 5, 8]
-      },
+      "minecraft:collision_box": [
+        { "min": [4, 0, 4], "max": [12, 5, 12] }
+      ],
       "minecraft:selection_box": {
         "origin": [-4, 0, -4],
         "size": [8, 5, 8]
@@ -40,19 +39,19 @@
         "*": {
           "texture": "cactus_pot_0_01",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         },
         "plant": {
           "texture": "cactus_1",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         },
         "flower_pot": {
           "texture": "cactus_pot_0_01",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         }
       },

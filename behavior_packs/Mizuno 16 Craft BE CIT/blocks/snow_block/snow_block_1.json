@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.130",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "cit:snow_block_1",
@@ -64,18 +64,9 @@
           "inventory": "q.block_state('minecraft:block_face') != 'up' && !q.block_state('cit:multiblock_index')"
         }
       },
-      "minecraft:collision_box": {
-        "origin": [
-          -7,
-          0,
-          -7
-        ],
-        "size": [
-          14,
-          14,
-          14
-        ]
-      },
+      "minecraft:collision_box": [
+        { "min": [1, 0, 1], "max": [15, 14, 15] }
+      ],
       "minecraft:selection_box": {
         "origin": [
           -7,
@@ -92,31 +83,31 @@
         "*": {
           "texture": "cit:snow",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         },
         "_wool_side": {
           "texture": "red_wool_side",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         },
         "black_wool": {
           "texture": "cit:black_wool",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         },
         "snow_block_": {
           "texture": "snow_block_1",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         },
         "hat": {
           "texture": "cit:black_wool",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         }
       },
@@ -137,31 +128,31 @@
           "*": {
             "texture": "cit:snow",
             "render_method": "alpha_test",
-            "ambient_occlusion": true,
+            "ambient_occlusion": 1.0,
             "face_dimming": true
           },
           "_wool_side": {
             "texture": "red_wool_side",
             "render_method": "alpha_test",
-            "ambient_occlusion": true,
+            "ambient_occlusion": 1.0,
             "face_dimming": true
           },
           "black_wool": {
             "texture": "cit:black_wool",
             "render_method": "alpha_test",
-            "ambient_occlusion": true,
+            "ambient_occlusion": 1.0,
             "face_dimming": true
           },
           "snow_block_": {
             "texture": "snow_block_1",
             "render_method": "alpha_test",
-            "ambient_occlusion": true,
+            "ambient_occlusion": 1.0,
             "face_dimming": true
           },
           "hat": {
             "texture": "cit:black_wool",
             "render_method": "alpha_test",
-            "ambient_occlusion": true,
+            "ambient_occlusion": 1.0,
             "face_dimming": true
           }
         }
@@ -200,19 +191,19 @@
             "*": {
               "texture": "cit:snow",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "_wool_side": {
               "texture": "green_wool_side",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "snow_block_": {
               "texture": "snow_block_1a",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             }
           }
@@ -249,25 +240,25 @@
             "*": {
               "texture": "cit:snow",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "_wool_side": {
               "texture": "red_wool_side",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "snow_block_": {
               "texture": "snow_block_1a",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "white_wool": {
               "texture": "cit:white_wool",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             }
           }

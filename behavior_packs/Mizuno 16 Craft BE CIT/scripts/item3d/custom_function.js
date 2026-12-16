@@ -338,4 +338,3 @@ export function calculateTargetLocation(player, viewBlock, itemTypeId, itemName 
     };
   }
 }
-console.warn("[CIT] custom_function.js 已加载");

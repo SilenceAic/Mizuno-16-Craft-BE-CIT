@@ -1,6 +1,6 @@
 <div align="center">
 
-![Minecraft Version](https://img.shields.io/badge/Minecraft-1.21.110+-green.svg)
+![Minecraft Version](https://img.shields.io/badge/Minecraft_Bedrock-26.70+-green.svg)
 ![Version](https://img.shields.io/badge/版本-1.2.0-blue.svg)
 ![License](https://img.shields.io/badge/許可證-MIT-yellow.svg)
 
@@ -27,7 +27,8 @@
 
 ## 🎯 適用版本
 
-- **Minecraft 基岩版**: 1.21.110 或更高版本
+- **Minecraft 國際基岩版**：26.70 起，已在 26.71 專用伺服器上驗證。使用穩定版 `@minecraft/server 2.12.0`，無需開啟 Beta API。
+- [26.70 / 26.71 升級記錄、相容性及配方變更](docs/bedrock-26.71.md)
 - **平台支援**: Windows 10/11, Xbox, PlayStation, Android, iOS, Nintendo Switch
 
 ---
@@ -40,10 +41,9 @@
 
 在開始之前，請確保已安裝以下工具：
 
-- [Node.js](https://nodejs.org/) (LTS 版本)
-- [TypeScript](https://www.typescriptlang.org/)
+- [Node.js](https://nodejs.org/)（使用 24 LTS 驗證）
+- 在專案根目錄執行 `npm ci`，安裝鎖定的 TypeScript 與 Minecraft 依賴。
 
-````
 ### 可用的 NPM 命令
 
 ```bash
@@ -62,12 +62,12 @@ npm run mcaddon
 # 建立生產版 .mcaddon 檔案
 npm run 2
 
-# 程式碼檢查
-npm run lint
+# 檢查 TypeScript、執行期 JavaScript、資源定義與 ESLint
+npm run check
 
 # 清理構建檔案
 npm run clean
-````
+```
 
 ---
 
@@ -111,7 +111,7 @@ npm run clean
 
 ## ⚠️ 注意事項
 
-- 暫無
+- 正式發佈請使用 `npm run 2`，檔案位於 `dist/packages/Mizuno 16 Craft BE CIT.mcaddon`。開發構建保留玩家身分調試訊息。
 
 ## 🌟 致謝
 
@@ -126,4 +126,3 @@ npm run clean
 **Made with ❤️ for Minecraft Community**
 
 </div>
-**

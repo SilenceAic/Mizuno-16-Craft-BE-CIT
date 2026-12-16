@@ -2612,4 +2612,3 @@ export function getSpawnVariant(itemTypeId, itemName, isWall = false) {
   if (isWall) return config.wallSpawnVariant ?? null;
   return config.spawnVariant ?? null;
 }
-console.warn("[CIT] item_config.js 已加载");

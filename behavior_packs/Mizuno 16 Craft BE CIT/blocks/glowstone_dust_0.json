@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.110",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "cit:glowstone_dust_0",
@@ -33,18 +33,9 @@
           "inventory": "q.block_state('minecraft:block_face') != 'up'"
         }
       },
-      "minecraft:collision_box": {
-        "origin": [
-          -6,
-          2,
-          -4.5
-        ],
-        "size": [
-          11,
-          3,
-          11
-        ]
-      },
+      "minecraft:collision_box": [
+        { "min": [3, 2, 3.5], "max": [14, 5, 14.5] }
+      ],
       "minecraft:selection_box": {
         "origin": [
           -6,
@@ -61,13 +52,13 @@
         "*": {
           "texture": "bowl_glay_0",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         },
         "powder": {
           "texture": "powder",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         }
       },

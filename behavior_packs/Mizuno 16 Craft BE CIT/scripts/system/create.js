@@ -23,7 +23,12 @@ function TrySetPermutation(objects, type, value) {
 }
 ;
 
-function TryProcessBlocksInVolume(dimension, location, range, filter, after) {
+/**
+ * @param {server.Dimension} dimension
+ * @param {server.BlockQueryOptions} options
+ * @param {(block: server.Block) => void} after
+ */
+function TryProcessBlocksInVolume(dimension, location, range, options, after) {
     try {
         
         const start = Vector.copy(location).add(Vector.CONSTANT_ONE.multiply(range));
@@ -32,7 +37,7 @@ function TryProcessBlocksInVolume(dimension, location, range, filter, after) {
         
         const blockVolume = new server.BlockVolume(start, done);
         
-        const locations = [...dimension.getBlocks(blockVolume, filter).getBlockLocationIterator()];
+        const locations = [...dimension.getBlocks(blockVolume, options).getBlockLocationIterator()];
         
         locations.forEach(location => {
             

@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.130",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "cit:flower_pot_1",
@@ -38,30 +38,8 @@
         }
       },
       "minecraft:collision_box": [
-        {
-          "origin": [
-            1,
-            0,
-            -4
-          ],
-          "size": [
-            5,
-            5,
-            5
-          ]
-        },
-        {
-          "origin": [
-            -6,
-            0,
-            -1
-          ],
-          "size": [
-            5,
-            5,
-            5
-          ]
-        }
+        { "min": [2, 0, 4], "max": [7, 5, 9] },
+        { "min": [9, 0, 7], "max": [14, 5, 12] }
       ],
       "minecraft:selection_box": {
         "origin": [
@@ -79,7 +57,7 @@
         "*": {
           "texture": "flower_pot_1",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         }
       },

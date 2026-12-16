@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.130",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "cit:vine_5",
@@ -39,59 +39,42 @@
           "inventory": "q.block_state('minecraft:block_face') != 'down'"
         }
       },
-      "minecraft:collision_box": {
-        "origin": [
-          -3,
-          0,
-          -3
-        ],
-        "size": [
-          6,
-          25.5,
-          6
-        ]
-      },
+      "minecraft:collision_box": [
+        { "min": [5, 0, 5], "max": [11, 24, 11] }
+      ],
       "minecraft:selection_box": {
-        "origin": [
-          -3,
-          0,
-          -3
-        ],
-        "size": [
-          6,
-          25.5,
-          6
-        ]
+        "origin": [-3, 0, -3],
+        "size": [6, 16, 6]
       },
       "minecraft:material_instances": {
         "*": {
           "texture": "vine_5_01_bottom",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": false
         },
         "vine_5_00_bottom": {
           "texture": "vine_5_00_bottom",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": false
         },
         "vine_5_01_bottom": {
           "texture": "vine_5_01_bottom",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": false
         },
         "vine_5_00_top": {
           "texture": "vine_5_00_top",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": false
         },
         "vine_5_01_top": {
           "texture": "vine_5_01_top",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": false
         }
       },
@@ -104,7 +87,7 @@
           }
         ]
       },
-      "tag:cit:two_height": {},
+      "minecraft:tags": ["cit:two_height"],
       "cit:rotation": {},
       "cit:multiblock": {},
       "cit:multidestory": {}

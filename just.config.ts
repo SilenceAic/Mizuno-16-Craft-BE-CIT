@@ -16,6 +16,7 @@ import {
   watchTask,
 } from "@minecraft/core-build-tasks";
 import path from "path";
+import { cp } from "node:fs/promises";
 
 // Setup env variables
 setupEnvironment(path.resolve(__dirname, ".env"));
@@ -29,7 +30,7 @@ const bundleTaskOptions: BundleTaskParameters = {
   external: ["@minecraft/server", "@minecraft/server-ui", "./cit/custom_component", "./item3d/custom_component"],
   outfile: path.resolve(__dirname, "./dist/scripts/main.js"),
   minifyWhitespace: false,
-  sourcemap: true,
+  sourcemap: !isProduction,
   outputSourcemapPath: path.resolve(__dirname, "./dist/debug"),
   dropLabels: isProduction ? ["dev"] : undefined,
 };
@@ -40,8 +41,11 @@ const copyTaskOptions: CopyTaskParameters = {
   copyToResourcePacks: [`./resource_packs/${projectName}`],
 };
 
+// The source pack also has a standalone entry. Only ship the bundled one in archives.
+const stagedBP = "./dist/package-bp";
 const mcaddonTaskOptions: ZipTaskParameters = {
   ...copyTaskOptions,
+  copyToBehaviorPacks: [stagedBP],
   outputFile: `./dist/packages/${projectName}.mcaddon`,
 };
 
@@ -54,9 +58,10 @@ task("bundle", bundleTask(bundleTaskOptions));
 task("build", series("typescript", "bundle"));
 
 // Clean
-task("clean-local", cleanTask(DEFAULT_CLEAN_DIRECTORIES));
+// Keep unrelated files in dist (e.g. local .rtpack experiments).
+task("clean-local", cleanTask(["lib", "dist/scripts", "dist/debug", stagedBP]));
 task("clean-collateral", cleanCollateralTask(STANDARD_CLEAN_PATHS));
-task("clean", parallel("clean-local", "clean-collateral"));
+task("clean", parallel(cleanTask(DEFAULT_CLEAN_DIRECTORIES), "clean-collateral"));
 
 // Package
 task("copyArtifacts", copyTask(copyTaskOptions));
@@ -72,5 +77,10 @@ task(
 );
 
 // Mcaddon
+task("stageBP", async () => {
+  const source = path.resolve(__dirname, "behavior_packs", projectName);
+  const entry = path.join(source, "scripts", "main.js");
+  await cp(source, stagedBP, { recursive: true, filter: (file) => file !== entry });
+});
 task("createMcaddonFile", mcaddonTask(mcaddonTaskOptions));
-task("mcaddon", series("clean-local", "build", "createMcaddonFile"));
+task("mcaddon", series("clean-local", "build", "stageBP", "createMcaddonFile"));

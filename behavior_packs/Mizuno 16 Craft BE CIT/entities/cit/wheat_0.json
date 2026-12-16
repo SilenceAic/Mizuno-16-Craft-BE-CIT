@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.80",
+  "format_version": "1.26.70",
   "minecraft:entity": {
     "description": {
       "identifier": "cit:wheat_0",
@@ -88,13 +88,12 @@
       },
       "minecraft:physics": {},
       "minecraft:persistent": {},
-      "minecraft:pushable": {
-        "is_pushable": false,
-        "is_pushable_by_piston": true
-      },
+      "minecraft:pushable_by_block": {},
       "minecraft:conditional_bandwidth_optimization": {},
       "minecraft:is_stackable": {},
-      "minecraft:push_through": 1
+      "minecraft:push_through": {
+        "value": 1
+      }
     },
     "events": {
       "cit:despawn": {

@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.110",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "cit:allium_0",
@@ -31,10 +31,9 @@
           "inventory": "q.block_state('minecraft:block_face') != 'up'"
         }
       },
-      "minecraft:collision_box": {
-        "origin": [-2.5, 0, -2.5],
-        "size": [5, 9, 5]
-      },
+      "minecraft:collision_box": [
+        { "min": [5.5, 0, 5.5], "max": [10.5, 9, 10.5] }
+      ],
       "minecraft:selection_box": {
         "origin": [-2.5, 0, -2.5],
         "size": [5, 9, 5]
@@ -43,7 +42,7 @@
         "*": {
           "texture": "allium_0",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": false
         }
       },

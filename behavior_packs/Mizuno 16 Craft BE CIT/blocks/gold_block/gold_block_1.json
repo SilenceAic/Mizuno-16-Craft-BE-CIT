@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.130",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "cit:gold_block_1",
@@ -37,30 +37,8 @@
         }
       },
       "minecraft:collision_box": [
-        {
-          "origin": [
-            -4,
-            0,
-            -5
-          ],
-          "size": [
-            9,
-            9,
-            9
-          ]
-        },
-        {
-          "origin": [
-            -0.5,
-            8.5,
-            -3.5
-          ],
-          "size": [
-            2,
-            2,
-            3
-          ]
-        }
+        { "min": [3, 0, 3], "max": [12, 9, 12] },
+        { "min": [6.5, 8.5, 4.5], "max": [8.5, 10.5, 7.5] }
       ],
       "minecraft:selection_box": {
         "origin": [
@@ -78,19 +56,19 @@
         "*": {
           "texture": "gold_block_1_white",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         },
         "white_box": {
           "texture": "gold_block_1",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         },
         "knot": {
           "texture": "gold_block_0",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         }
       },

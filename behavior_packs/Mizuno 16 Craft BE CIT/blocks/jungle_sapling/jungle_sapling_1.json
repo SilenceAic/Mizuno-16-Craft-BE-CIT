@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.110",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "cit:jungle_sapling_1",
@@ -28,10 +28,9 @@
           "inventory": "q.block_state('minecraft:block_face') != 'up'"
         }
       },
-      "minecraft:collision_box": {
-        "origin": [-6, 0, -6],
-        "size": [12, 6, 12]
-      },
+      "minecraft:collision_box": [
+        { "min": [2, 0, 2], "max": [14, 6, 14] }
+      ],
       "minecraft:selection_box": {
         "origin": [-6, 0, -6],
         "size": [12, 6, 12]
@@ -40,13 +39,13 @@
         "*": {
           "texture": "jungle_sapling_0",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         },
         "jungle_sapling_1": {
           "texture": "jungle_sapling_1",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         }
       },

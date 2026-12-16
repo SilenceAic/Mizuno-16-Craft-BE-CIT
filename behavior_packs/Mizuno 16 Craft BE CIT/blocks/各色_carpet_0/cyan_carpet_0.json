@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.110",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "cit:cyan_carpet_0",
@@ -39,41 +39,24 @@
           "inventory": "q.block_state('minecraft:block_face') == 'bottom'"
         }
       },
-      "minecraft:collision_box": {
-        "origin": [
-          -8.5,
-          9,
-          -2
-        ],
-        "size": [
-          16,
-          5,
-          9
-        ]
-      },
+      "minecraft:collision_box": [
+        { "min": [0.5, 9, 6], "max": [16, 14, 15] }
+      ],
       "minecraft:selection_box": {
-        "origin": [
-          -8.5,
-          9,
-          -2
-        ],
-        "size": [
-          16,
-          5,
-          9
-        ]
+        "origin": [-8, 9, -2],
+        "size": [15.5, 5, 9]
       },
       "minecraft:material_instances": {
         "*": {
           "texture": "cit:cyan_wool",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         },
         "_planks": {
           "texture": "dark_oak_planks",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         }
       },
@@ -136,19 +119,19 @@
             "*": {
               "texture": "cit:cyan_wool",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "white_wool": {
               "texture": "cit:white_wool",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "_planks": {
               "texture": "dark_oak_planks",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             }
           }

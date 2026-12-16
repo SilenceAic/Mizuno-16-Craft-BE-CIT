@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.130",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "cit:spruce_leaves_2",
@@ -35,35 +35,25 @@
       },
       "minecraft:collision_box": false,
       "minecraft:selection_box": {
-        "origin": [
-          -9,
-          7,
-          2
-        ],
-        "size": [
-          16,
-          9,
-          6
-        ]
+        "origin": [-8, 7, 2],
+        "size": [15, 9, 6]
       },
       "minecraft:material_instances": {
         "*": {
           "texture": "spruce_leaves_2",
           "render_method": "alpha_test_single_sided",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         }
       },
       "minecraft:placement_filter": {
         "conditions": [
           {
-            "allowed_faces": [
-              "side"
-            ]
+            "allowed_faces": ["north", "south", "west", "east"]
           }
         ]
       },
-      "tag:cit:three_states": {},
+      "minecraft:tags": ["cit:three_states"],
       "cit:dynamic_state": {},
       "cit:rotation": {}
     },

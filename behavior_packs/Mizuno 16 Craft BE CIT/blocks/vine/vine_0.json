@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.130",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "cit:vine_0",
@@ -28,49 +28,39 @@
       },
       "minecraft:collision_box": false,
       "minecraft:selection_box": {
-        "origin": [
-          -8,
-          1,
-          7
-        ],
-        "size": [
-          16,
-          16,
-          1
-        ]
+        "origin": [-8, 1, 7],
+        "size": [16, 15, 1]
       },
       "minecraft:material_instances": {
         "*": {
           "texture": "vine_0",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         },
         "plant": {
           "texture": "vine_0",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         },
         "plant_01": {
           "texture": "vine_0_01",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         },
         "plant_02": {
           "texture": "vine_0_02",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         }
       },
       "minecraft:placement_filter": {
         "conditions": [
           {
-            "allowed_faces": [
-              "side"
-            ]
+            "allowed_faces": ["north", "south", "west", "east"]
           }
         ]
       },

@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.130",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "cit:oak_sapling_3",
@@ -39,18 +39,9 @@
           "inventory": "q.block_state('minecraft:block_face') != 'up' && q.block_state('minecraft:block_face') != 'east' && q.block_state('minecraft:block_face') != 'south' && q.block_state('minecraft:block_face') != 'west' && q.block_state('minecraft:block_face') != 'north'"
         }
       },
-      "minecraft:collision_box": {
-        "origin": [
-          -3,
-          0,
-          -3
-        ],
-        "size": [
-          6,
-          6,
-          6
-        ]
-      },
+      "minecraft:collision_box": [
+        { "min": [5, 0, 5], "max": [11, 6, 11] }
+      ],
       "minecraft:selection_box": {
         "origin": [
           -3,
@@ -67,11 +58,11 @@
         "*": {
           "texture": "oak_sapling_3",
           "render_method": "alpha_test_single_sided",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         }
       },
-      "tag:cit:two_height": {},
+      "minecraft:tags": ["cit:two_height"],
       "cit:rotation": {}
     },
     "permutations": [
@@ -91,39 +82,22 @@
             "*": {
               "texture": "oak_sapling_3",
               "render_method": "alpha_test_single_sided",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "flower_pot": {
               "texture": "flower_pot_l_0f",
               "render_method": "alpha_test_single_sided",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             }
           },
-          "minecraft:collision_box": {
-            "origin": [
-              -4,
-              5,
-              0
-            ],
-            "size": [
-              8,
-              5,
-              9
-            ]
-          },
+          "minecraft:collision_box": [
+            { "min": [4, 5, 8], "max": [12, 10, 16] }
+          ],
           "minecraft:selection_box": {
-            "origin": [
-              -4,
-              5,
-              0
-            ],
-            "size": [
-              8,
-              5,
-              9
-            ]
+            "origin": [-4, 5, 0],
+            "size": [8, 5, 8]
           }
         }
       },
@@ -144,13 +118,13 @@
             "*": {
               "texture": "oak_sapling_3",
               "render_method": "alpha_test_single_sided",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "flower_pot_5": {
               "texture": "flower_pot_5",
               "render_method": "alpha_test_single_sided",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             }
           },
@@ -186,13 +160,13 @@
             "*": {
               "texture": "oak_sapling_3",
               "render_method": "alpha_test_single_sided",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "flower_pot_5": {
               "texture": "flower_pot_5",
               "render_method": "alpha_test_single_sided",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             }
           },

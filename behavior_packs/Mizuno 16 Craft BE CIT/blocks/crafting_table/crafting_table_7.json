@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.130",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "cit:crafting_table_7",
@@ -40,30 +40,8 @@
         }
       },
       "minecraft:collision_box": [
-        {
-          "origin": [
-            -6,
-            0,
-            -4
-          ],
-          "size": [
-            5,
-            7,
-            5
-          ]
-        },
-        {
-          "origin": [
-            1,
-            0,
-            -1
-          ],
-          "size": [
-            5,
-            7,
-            5
-          ]
-        }
+        { "min": [9, 0, 4], "max": [14, 7, 9] },
+        { "min": [2, 0, 7], "max": [7, 7, 12] }
       ],
       "minecraft:selection_box": {
         "origin": [
@@ -81,19 +59,19 @@
         "*": {
           "texture": "crafting_table_7_01",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         },
         "crafting_table_7": {
           "texture": "crafting_table_7",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         },
         "crafting_table_7_01": {
           "texture": "crafting_table_7_01",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         }
       },
@@ -117,19 +95,19 @@
             "*": {
               "texture": "crafting_table_7a_01",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "crafting_table_7": {
               "texture": "crafting_table_7a",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "crafting_table_7_01": {
               "texture": "crafting_table_7a_01",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             }
           }

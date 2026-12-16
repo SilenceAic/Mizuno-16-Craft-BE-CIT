@@ -1,5 +1,5 @@
 {
-  "format_version": "1.26.10",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "cit:acacia_trapdoor_0",
@@ -38,17 +38,14 @@
         "*": {
           "texture": "cit:acacia_trapdoor_0",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         }
       },
       "minecraft:placement_filter": {
         "conditions": [
           {
-            "allowed_faces": [
-              "up",
-              "side"
-            ]
+            "allowed_faces": ["up", "north", "south", "west", "east"]
           }
         ]
       }

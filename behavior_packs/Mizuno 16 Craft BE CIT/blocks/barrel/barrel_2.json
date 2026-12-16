@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.130",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "cit:barrel_2",
@@ -36,18 +36,9 @@
           "inventory": "q.block_state('minecraft:block_face') != 'up'"
         }
       },
-      "minecraft:collision_box": {
-        "origin": [
-          -7.5,
-          1,
-          -8
-        ],
-        "size": [
-          15,
-          15,
-          16
-        ]
-      },
+      "minecraft:collision_box": [
+        { "min": [0.5, 1, 0], "max": [15.5, 16, 16] }
+      ],
       "minecraft:selection_box": {
         "origin": [
           -7.5,
@@ -67,19 +58,19 @@
         "barrel_2": {
           "texture": "cit:barrel_2",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         },
         "barrel_top": {
           "texture": "cit:barrel_top",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         },
         "barrel_side": {
           "texture": "cit:barrel_side",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         }
       },

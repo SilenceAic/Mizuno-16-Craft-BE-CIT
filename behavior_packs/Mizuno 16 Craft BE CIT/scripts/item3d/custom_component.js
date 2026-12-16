@@ -34,6 +34,12 @@ let wallTickCounter = 0;
 const wallTransitionEntities = new Map(); // entityId → { startTick, startRot, targetRot }
 const WALL_TRANSITION_TICKS = 6;
 
+/** @param {mc.Entity} entity */
+function readNumericProperty(entity, key) {
+  const value = entity.getProperty(key);
+  return typeof value === "number" ? value : 0;
+}
+
 function shortestAngleDelta(from, to) {
   let delta = (((to - from) % 360) + 360) % 360;
   if (delta > 180) delta -= 360;
@@ -207,6 +213,7 @@ function hopFloorStack(baseEntity, rotationYDelta = 0) {
   }
 }
 components.set("cit:core", {
+  /** @param {mc.ItemUseBeforeEvent} event */
   onItemUse(event) {
     const { itemStack, source } = event;
     // 检查普通 3D 物品列表或方块类型物品列表
@@ -360,6 +367,7 @@ components.set("cit:core", {
       source.sendMessage("§cCannot place this item: " + error);
     }
   },
+  /** @param {mc.PlayerInteractWithBlockBeforeEvent} event */
   onPlayerInteractWithBlock(event) {
     const { block, itemStack, player } = event;
     if (!itemStack || !player.isSneaking || block.isAir || block.isLiquid) return;
@@ -375,9 +383,10 @@ components.set("cit:core", {
       event.cancel = true;
     }
   },
+  /** @param {mc.EntityHitEntityAfterEvent} event */
   onEntityHitEntity(event) {
     const { damagingEntity, hitEntity } = event;
-    if (damagingEntity.typeId !== "minecraft:player") {
+    if (!(damagingEntity instanceof mc.Player)) {
       return;
     }
     if (!hitEntity.isValid || !hitEntity.hasTag("cit")) {
@@ -419,7 +428,7 @@ components.set("cit:core", {
       const variantCount = getVariantCount(hitEntity.typeId);
       if (variantCount > 1) {
         // 属性切换（渲染控制器方案）：直接修改 cit:variant，无需重生成实体
-        const cur = hitEntity.getProperty("cit:variant") ?? 0;
+        const cur = readNumericProperty(hitEntity, "cit:variant");
         hitEntity.setProperty("cit:variant", (cur + 1) % variantCount);
       } else {
         const nextTypeId = getNextVariantEntity(hitEntity.typeId);
@@ -504,7 +513,7 @@ components.set("cit:core", {
     const variantCount2 = getVariantCount(hitEntity.typeId);
     if (variantCount2 > 1) {
       // 属性切换（渲染控制器方案）：setProperty + 弹跳动画，无需重生成实体
-      const cur = hitEntity.getProperty("cit:variant") ?? 0;
+      const cur = readNumericProperty(hitEntity, "cit:variant");
       hitEntity.setProperty("cit:variant", (cur + 1) % variantCount2);
       startBounce(hitEntity);
     } else {
@@ -559,6 +568,7 @@ components.set("cit:core", {
       }
     }
   },
+  /** @param {mc.PlayerInteractWithEntityBeforeEvent} event */
   onPlayerInteractWithEntity(event) {
     const { player, itemStack, target } = event;
     // Only process if player has empty hand and target is a 3D item
@@ -571,8 +581,6 @@ components.set("cit:core", {
     }
     // Normal interaction: Rotate the entity
     if (!player.isSneaking) {
-      const itemName = target.getDynamicProperty("cit:custom_name") || "";
-      const normalizedName = itemName.toLowerCase();
       // 用 typeId 或属性判断是否为 wall 实体，并区分当前是否已在墙上
       const isWallEntity = hasWallCapability(target);
       const isTopEntity = target.typeId.endsWith("_top") || topCapableEntities.has(target.typeId);
@@ -582,7 +590,7 @@ components.set("cit:core", {
         if (!target.isValid) return;
         if (rotationMode === "wall_10") {
           // _wall 实体：沿墙面旋转 10°，通过 cit:wall_rotation 属性驱动动画
-          const currentRotation = target.getProperty("cit:wall_rotation");
+          const currentRotation = readNumericProperty(target, "cit:wall_rotation");
           target.setProperty("cit:wall_rotation", (currentRotation + 10) % 360);
         } else {
           // floor 实体：teleport 旋转 + 小跳跃（无 wall 属性访问）
@@ -648,8 +656,8 @@ mc.system.runInterval(() => {
         const absorberName = entity.getDynamicProperty("cit:absorber");
         const absorber = players.find((p) => p.name === absorberName);
         // If player left or entity timed out (> 5 seconds), drop normally
-        let ticks = entity.getDynamicProperty("cit:absorb_time") || 0;
-        ticks++;
+        const elapsed = entity.getDynamicProperty("cit:absorb_time");
+        const ticks = typeof elapsed === "number" ? elapsed + 1 : 1;
         entity.setDynamicProperty("cit:absorb_time", ticks);
         if (!absorber || ticks > 100) {
           // Drop logic
@@ -760,7 +768,7 @@ mc.system.runInterval(() => {
         if (isWallEntity) {
           const isWall = entity.getProperty("cit:is_wall");
           if (isWall) {
-            const wallFace = entity.getProperty("cit:wall_face");
+            const wallFace = readNumericProperty(entity, "cit:wall_face");
             const transition = wallTransitionEntities.get(entity.id);
             // 正在过渡中：插值旋转
             if (transition) {
@@ -836,5 +844,4 @@ mc.system.runInterval(() => {
     }
   }
 }, 1);
-console.warn("[CIT] custom_component.js 已加载");
 export default components;

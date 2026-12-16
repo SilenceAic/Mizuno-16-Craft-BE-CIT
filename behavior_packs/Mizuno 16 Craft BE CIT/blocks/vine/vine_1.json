@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.130",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "cit:vine_1",
@@ -32,60 +32,41 @@
       "minecraft:geometry": {
         "identifier": "geometry.cit.vine_1"
       },
-      "minecraft:collision_box": {
-        "origin": [
-          -3,
-          0,
-          -3
-        ],
-        "size": [
-          6,
-          25.5,
-          6
-        ]
-      },
+      "minecraft:collision_box": [
+        { "min": [5, 0, 5], "max": [11, 24, 11] }
+      ],
       "minecraft:selection_box": {
-        "origin": [
-          -3,
-          0,
-          -3
-        ],
-        "size": [
-          6,
-          25.5,
-          6
-        ]
+        "origin": [-3, 0, -3],
+        "size": [6, 16, 6]
       },
       "minecraft:material_instances": {
         "*": {
           "texture": "vine_1",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": false
         },
         "plant": {
           "texture": "vine_1",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": false
         },
         "plant_01": {
           "texture": "vine_1_01",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": false
         }
       },
       "minecraft:placement_filter": {
         "conditions": [
           {
-            "allowed_faces": [
-              "side"
-            ]
+            "allowed_faces": ["north", "south", "west", "east"]
           }
         ]
       },
-      "tag:cit:two_height": {},
+      "minecraft:tags": ["cit:two_height"],
       "cit:rotation": {},
       "cit:multiblock": {},
       "cit:multidestory": {}
@@ -99,16 +80,8 @@
           },
           "minecraft:collision_box": false,
           "minecraft:selection_box": {
-            "origin": [
-              -8,
-              1,
-              7
-            ],
-            "size": [
-              16,
-              16,
-              1
-            ]
+            "origin": [-8, 1, 7],
+            "size": [16, 15, 1]
           }
         }
       },
@@ -120,16 +93,8 @@
           },
           "minecraft:collision_box": false,
           "minecraft:selection_box": {
-            "origin": [
-              -8,
-              1,
-              7
-            ],
-            "size": [
-              16,
-              16,
-              1
-            ]
+            "origin": [-8, 1, 7],
+            "size": [16, 15, 1]
           }
         }
       },

@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.130",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "cit:glowstone_0",
@@ -37,18 +37,9 @@
           "inventory": "math.mod(q.block_state('cit:rotation'), 4) != 0 && math.mod(q.block_state('cit:rotation'), 4) != 1 && math.mod(q.block_state('cit:rotation'), 4) != 2 && math.mod(q.block_state('cit:rotation'), 4) != 3"
         }
       },
-      "minecraft:collision_box": {
-        "origin": [
-          -6,
-          2.5,
-          -5
-        ],
-        "size": [
-          12,
-          12,
-          10
-        ]
-      },
+      "minecraft:collision_box": [
+        { "min": [2, 2.5, 3], "max": [14, 14.5, 13] }
+      ],
       "minecraft:selection_box": {
         "origin": [
           -6,
@@ -65,7 +56,7 @@
         "*": {
           "texture": "glowstone_0",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         }
       },

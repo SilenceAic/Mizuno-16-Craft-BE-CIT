@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.130",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "cit:torch_9",
@@ -32,10 +32,9 @@
           "inventory": "q.block_state('minecraft:block_face') != 'up' && q.block_state('minecraft:block_face') != 'east' && q.block_state('minecraft:block_face') != 'south' && q.block_state('minecraft:block_face') != 'west' && q.block_state('minecraft:block_face') != 'north'"
         }
       },
-      "minecraft:collision_box": {
-        "origin": [-1.05, 2, -1.05],
-        "size": [2.1, 8.1, 2.1]
-      },
+      "minecraft:collision_box": [
+        { "min": [6.95, 2, 6.95], "max": [9.05, 10.1, 9.05] }
+      ],
       "minecraft:selection_box": {
         "origin": [-1.05, 2, -1.05],
         "size": [2.1, 8.1, 2.1]
@@ -44,19 +43,19 @@
         "*": {
           "texture": "torch_9",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         },
         "torch_wall_9": {
           "texture": "torch_wall_9",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         },
         "torch_flame": {
           "texture": "torch_5_01",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         }
       },
@@ -92,10 +91,9 @@
       {
         "condition": "q.block_state('minecraft:block_face') == 'east' || q.block_state('minecraft:block_face') == 'south' || q.block_state('minecraft:block_face') == 'west' || q.block_state('minecraft:block_face') == 'north'",
         "components": {
-          "minecraft:collision_box": {
-            "origin": [-4, 5.5, 0],
-            "size": [8, 2, 8]
-          },
+          "minecraft:collision_box": [
+            { "min": [4, 5.5, 8], "max": [12, 7.5, 16] }
+          ],
           "minecraft:selection_box": {
             "origin": [-4, 5.5, 0],
             "size": [8, 2, 8]
@@ -110,19 +108,19 @@
             "*": {
               "texture": "torch_9",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "torch_wall_9": {
               "texture": "torch_wall_9",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "torch_flame": {
               "texture": "torch_flame_e",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": false
             }
           }

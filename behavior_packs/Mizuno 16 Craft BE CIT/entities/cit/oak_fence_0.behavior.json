@@ -1,5 +1,5 @@
 {
-	"format_version": "1.21.60",
+	"format_version": "1.26.70",
 	"minecraft:entity": {
 		"description": {
 			"identifier": "cit:oak_fence_0",
@@ -61,9 +61,7 @@
 				"has_gravity": false,
 				"has_collision": false
 			},
-			"minecraft:pushable": {
-				"is_pushable": false
-			},
+			"minecraft:pushable_by_block": {},
 			"minecraft:push_through": {
 				"value": 0
 			},
@@ -76,7 +74,7 @@
 			},
 			"minecraft:vibration_damper": {
 			},
-            "minecraft:body_rotation_axis_aligned": {},
+            "minecraft:rotation_axis_aligned": {},
 			"minecraft:body_rotation_always_follows_head": {},
             "minecraft:renders_when_invisible": {}
 		},

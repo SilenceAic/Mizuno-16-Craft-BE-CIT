@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.130",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "cit:spruce_leaves_0",
@@ -34,18 +34,9 @@
           "inventory": "q.block_state('minecraft:block_face') != 'up'"
         }
       },
-      "minecraft:collision_box": {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ]
-      },
+      "minecraft:collision_box": [
+        { "min": [0, 0, 0], "max": [16, 16, 16] }
+      ],
       "minecraft:selection_box": {
         "origin": [
           -8,
@@ -62,13 +53,13 @@
         "*": {
           "texture": "ornament_0",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         },
         "spruce_leaves": {
           "texture": "cit:spruce_leaves",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true,
           "tint_method": "evergreen_foliage"
         }

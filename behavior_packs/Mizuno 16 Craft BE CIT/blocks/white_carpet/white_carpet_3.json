@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.110",
+  "format_version": "1.26.70",
   "minecraft:block": {
     "description": {
       "identifier": "cit:white_carpet_3",
@@ -24,10 +24,9 @@
       "minecraft:geometry": {
         "identifier": "geometry.cit.white_carpet_3"
       },
-      "minecraft:collision_box": {
-        "origin": [-0.5, 14, -8],
-        "size": [1, 1, 16]
-      },
+      "minecraft:collision_box": [
+        { "min": [7.5, 14, 0], "max": [8.5, 15, 16] }
+      ],
       "minecraft:selection_box": {
         "origin": [-3.5, 1, -4],
         "size": [8, 14, 8]
@@ -36,30 +35,30 @@
         "*": {
           "texture": "white_carpet_2",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         },
         "white_carpet_2_01": {
           "texture": "white_carpet_2_01",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         },
         "white_carpet_3": {
           "texture": "white_carpet_3",
           "render_method": "alpha_test",
-          "ambient_occlusion": true,
+          "ambient_occlusion": 1.0,
           "face_dimming": true
         }
       },
       "minecraft:placement_filter": {
         "conditions": [
           {
-            "allowed_faces": ["side"]
+            "allowed_faces": ["north", "south", "west", "east"]
           }
         ]
       },
-      "tag:cit:three_states": {},
+      "minecraft:tags": ["cit:three_states"],
       "cit:dynamic_state": {},
       "cit:rotation": {}
     },
@@ -71,19 +70,19 @@
             "*": {
               "texture": "white_carpet_2a",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "white_carpet_2_01": {
               "texture": "white_carpet_2a",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "white_carpet_3": {
               "texture": "white_carpet_3a",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             }
           }
@@ -96,19 +95,19 @@
             "*": {
               "texture": "white_carpet_2b",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "white_carpet_2_01": {
               "texture": "white_carpet_2b",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             },
             "white_carpet_3": {
               "texture": "white_carpet_3b",
               "render_method": "alpha_test",
-              "ambient_occlusion": true,
+              "ambient_occlusion": 1.0,
               "face_dimming": true
             }
           }
