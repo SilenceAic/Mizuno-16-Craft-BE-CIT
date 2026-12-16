@@ -13,7 +13,7 @@ Bedrock Edition 的 geometry JSON 实体模型。
   - UV：Java 的 0~16 归一化空间 → 基岩的像素空间
 
 用法:
-  python java_to_bedrock.py egg_4.json
+  python java_to_bedrock.py examples/java/egg_4.json -o dist/egg_4.geo.json
   python java_to_bedrock.py model.json -o output.geo.json
   python java_to_bedrock.py model.json --tex-w 64 --tex-h 64
   python java_to_bedrock.py model.json --material-map '{"0":"iron","1":"egg"}'
@@ -436,6 +436,7 @@ def main():
     # 输出路径：--output 优先，否则按 --type 选择默认目录
     if args.output:
         output_path = args.output
+        Path(output_path).parent.mkdir(parents=True, exist_ok=True)
     else:
         base_name = path_to_name(str(input_path)) + ".geo.json"
         ws_root = Path(__file__).resolve().parent

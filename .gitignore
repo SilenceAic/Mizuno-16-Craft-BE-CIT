@@ -1,9 +1,15 @@
+# 仅在本地保存的归档（保留原相对路径）
+/archive/
+
 # 依赖
 node_modules/
 
 # 构建输出
 build/
 dist/
+/lib/
+__pycache__/
+*.pyc
 *.mcaddon
 *.mcpack
 
@@ -14,10 +20,12 @@ npm-debug.log*
 # 系统文件
 .DS_Store
 Thumbs.db
+desktop.ini
 
 # IDE
 .vscode/
 .idea/
+/.dsh/
 
 # 临时文件
 *.tmp
