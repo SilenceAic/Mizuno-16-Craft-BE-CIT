@@ -1,7 +1,7 @@
 <div align="center">
 
 ![Minecraft Version](https://img.shields.io/badge/Minecraft_Bedrock-26.70+-green.svg)
-![Version](https://img.shields.io/badge/版本-1.2.0-blue.svg)
+![Version](https://img.shields.io/badge/版本-2.0.0-blue.svg)
 ![License](https://img.shields.io/badge/許可證-MIT-yellow.svg)
 
 [項目簡介](#項目簡介) • [功能特性](#功能特性) • [開發指南](#開發指南) • [貢獻](#貢獻)

@@ -5,9 +5,9 @@
     "description": "Conversion of Mizuno's 16 Craft Java Edition CIT_1.20.1",
     "uuid": "d053aef2-664e-432c-a18a-3c2e86d8e129",
     "version": [
-      1,
-      26,
-      70
+      2,
+      0,
+      0
     ],
     "min_engine_version": [
       1,
@@ -21,9 +21,9 @@
       "type": "resources",
       "uuid": "11482dcf-f341-4341-9653-3ae9fa09a13a",
       "version": [
-        1,
-        26,
-        70
+        2,
+        0,
+        0
       ]
     }
   ],
@@ -34,9 +34,9 @@
     {
       "uuid": "6533cb4d-9fb1-4887-8972-4b66d1281ec7",
       "version": [
-        1,
-        26,
-        70
+        2,
+        0,
+        0
       ]
     }
   ],

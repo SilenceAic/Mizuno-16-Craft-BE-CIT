@@ -3,7 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { parse, printParseErrorCode } = require("jsonc-parser");
-const { dependencies } = require("../package.json");
+const { dependencies, version: projectVersion } = require("../package.json");
 
 function readPack(parent) {
   const root = path.join(__dirname, "..", parent);
@@ -41,6 +41,7 @@ const rp = readPack("resource_packs");
 const behavior = bp.get("manifest.json");
 const resources = rp.get("manifest.json");
 for (const [pack, other] of [[behavior, resources], [resources, behavior]]) {
+  assert.equal(pack.header.version.join("."), projectVersion, "Pack version must match package.json");
   assert.equal(pack.header.min_engine_version.join("."), dependencies["@minecraft/vanilla-data"]);
   assert.deepEqual(pack.dependencies.find((d) => d.uuid === other.header.uuid)?.version, other.header.version);
   for (const mod of pack.modules) assert.deepEqual(mod.version, pack.header.version);
